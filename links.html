@@ -2,166 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ghassan Hani — Links</title>
-<meta name="description" content="Ghassan Hani, product designer who ships. Apps, work and ways to reach me.">
-<meta name="theme-color" content="#08080A">
-<meta property="og:title" content="Ghassan Hani — Links">
-<meta property="og:description" content="Product designer who ships. Apps, work and ways to reach me.">
-<meta property="og:image" content="https://gsanhani.com/assets/cv/portrait.jpg">
-<link rel="icon" href="assets/portrait.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghassan — Links</title>
+<meta name="description" content="Ghassan Hani, senior product designer in Barcelona. Apps and ways to reach me.">
+<meta property="og:title" content="Ghassan — Links">
+<meta property="og:description" content="Senior product designer in Barcelona. Apps and ways to reach me.">
+<meta property="og:image" content="https://gsanhani.com/assets/portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-  :root {
-    --bg: #08080A;
-    --ink: #F5F5F7;
-    --muted: #9A9AA3;
-    --faint: #5E5E66;
-    --card: rgb(255 255 255 / 4.5%);
-    --card-hover: rgb(255 255 255 / 8%);
-    --line: rgb(255 255 255 / 9%);
-    --line-hover: rgb(255 255 255 / 18%);
-    --lime: #D7F94A;
-    --ease: cubic-bezier(.22, 1, .36, 1);
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; min-height: 100vh; min-height: 100dvh;
-    background: var(--bg); color: var(--ink);
-    font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-
-  /* Slow glowing orbs behind everything */
-  .glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .glow i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .32; animation: drift 26s ease-in-out infinite alternate; }
-  .glow i:nth-child(1) { background: #D7F94A; top: -30vmax; left: -22vmax; opacity: .16; }
-  .glow i:nth-child(2) { background: #1B6B6B; top: 20vh; right: -30vmax; animation-duration: 32s; }
-  .glow i:nth-child(3) { background: #FF5A36; bottom: -38vmax; left: 10vw; opacity: .18; animation-duration: 38s; }
-  @keyframes drift { to { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); } }
-  .grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-  main { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 64px 20px 48px; display: flex; flex-direction: column; gap: 36px; }
-
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .rise { animation: rise .8s var(--ease) both; }
-
-  /* Profile */
-  .me { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
-  .avatar { position: relative; width: 104px; height: 104px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #D7F94A, #1B6B6B, #FF5A36, #D7F94A); animation: spin 12s linear infinite; }
-  .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); display: block; animation: spin 12s linear infinite reverse; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .me h1 { margin: 6px 0 0; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
-  .me p { margin: 0; max-width: 34ch; font-size: 15px; line-height: 23px; color: var(--muted); }
-  .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; color: var(--ink); }
-  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgb(215 249 74 / 18%); animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgb(215 249 74 / 0%); } }
-
-  .socials { display: flex; gap: 10px; justify-content: center; }
-  .socials a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: background .3s, border-color .3s, transform .4s var(--ease); }
-  .socials a:hover { background: var(--card-hover); border-color: var(--line-hover); transform: translateY(-2px); }
-  .socials svg { width: 19px; height: 19px; }
-
-  /* Sections */
-  section { display: flex; flex-direction: column; gap: 10px; }
-  section h2 { margin: 0 0 4px 4px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
-
-  .link {
-    position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px;
-    border-radius: 20px; border: 1px solid var(--line); background: var(--card);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    transition: background .35s, border-color .35s, transform .5s var(--ease);
-  }
-  .link:hover { background: var(--card-hover); border-color: var(--line-hover); transform: translateY(-2px); }
-  .link:active { transform: scale(.985); }
-  .link:focus-visible, .socials a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-  .icon { flex: none; width: 48px; height: 48px; border-radius: 13px; overflow: hidden; display: grid; place-items: center; font-weight: 700; font-size: 20px; }
-  .icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .text strong { font-size: 16px; font-weight: 600; }
-  .text span { font-size: 13.5px; line-height: 19px; color: var(--muted); }
-  .arrow { flex: none; width: 18px; height: 18px; color: var(--faint); transition: color .3s, transform .4s var(--ease); }
-  .link:hover .arrow { color: var(--ink); transform: translate(2px, -2px); }
-  .tag { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); }
-
-  /* Seera: the featured card */
-  .feature {
-    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 24px;
-    border-radius: 26px; border: 1px solid rgb(255 255 255 / 14%);
-    background: radial-gradient(120% 140% at 100% 0%, rgb(215 249 74 / 22%), transparent 55%), linear-gradient(160deg, #17171B, #0E0E11);
-    transition: transform .5s var(--ease), border-color .35s;
-  }
-  .feature:hover { transform: translateY(-3px); border-color: rgb(215 249 74 / 45%); }
-  .feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 9%) 50%, transparent 65%); transform: translateX(-100%); animation: shine 5s ease-in-out infinite 1.5s; pointer-events: none; }
-  @keyframes shine { 40%, 100% { transform: translateX(100%); } }
-  .feature small { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--lime); color: #0A0A0A; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-  .feature strong { font-size: 30px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
-  .feature p { margin: 0; font-size: 15px; line-height: 23px; color: var(--muted); max-width: 36ch; }
-  .feature .cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: #0A0A0A; font-size: 14.5px; font-weight: 600; }
-  .feature .cta svg { width: 16px; height: 16px; transition: transform .4s var(--ease); }
-  .feature:hover .cta svg { transform: translateX(3px); }
-
-  footer { text-align: center; font-size: 12.5px; color: var(--faint); }
-  footer a { color: var(--muted); }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+  .links-page { max-width: 480px; padding-top: 72px; gap: 40px; }
+  .links-head { display: flex; flex-direction: column; gap: 20px; }
+  .links-head .bio { margin: 0; font-size: 16px; line-height: 25px; }
+  .links-list { display: flex; flex-direction: column; gap: 12px; }
+  .links-list h2 { margin: 0 0 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .lnk { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border-radius: 16px; background: var(--panel); color: var(--ink); transition: background-color .6s var(--ease-soft); }
+  .lnk:hover { color: var(--ink); background: var(--panel-hover); }
+  .lnk:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .lnk .ic { flex: none; width: 44px; height: 44px; border-radius: 11px; overflow: hidden; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); }
+  .lnk .ic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lnk .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .lnk strong { font-size: 15px; font-weight: 500; }
+  .lnk .sub { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .lnk .go { flex: none; color: var(--faint); transition: transform 1.2s var(--ease-out), color .4s; }
+  .lnk:hover .go { color: var(--ink); transform: translateX(4px); }
+  .lnk .soon { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--bg); font-size: 12px; color: var(--muted); }
+  .lnk.feature { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; background: var(--ink); color: #fff; }
+  .lnk.feature:hover { color: #fff; background: #1B1F27; }
+  .lnk.feature small { padding: 3px 10px; border-radius: 999px; background: #D7F94A; color: var(--ink); font-size: 12px; font-weight: 500; }
+  .lnk.feature strong { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .lnk.feature .sub { color: #A4A7AE; }
+  .lnk.feature .row { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 14px; font-weight: 500; }
+  .lnk.feature .row svg { transition: transform 1.2s var(--ease-out); }
+  .lnk.feature:hover .row svg { transform: translateX(4px); }
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="grain" aria-hidden="true"></div>
-
-<main>
-  <header class="me">
-    <div class="avatar rise"><img src="assets/cv/portrait.jpg" alt="Ghassan Hani" width="104" height="104"></div>
-    <h1 class="rise" style="animation-delay:60ms">Ghassan Hani</h1>
-    <p class="rise" style="animation-delay:120ms">Senior product designer in Barcelona. I design apps, then build and ship them with Claude.</p>
-    <span class="status rise" style="animation-delay:180ms">Open to new projects</span>
-    <nav class="socials rise" aria-label="Social" style="animation-delay:240ms">
-      <a href="https://www.linkedin.com/in/ghassanhani0/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-      <a href="https://wa.me/34617309488" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></svg></a>
-      <a href="mailto:ghassanhani0@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
+<main class="page links-page">
+  <header class="links-head">
+    <img class="rise portrait" src="assets/portrait.jpg" alt="Portrait of Ghassan" width="64" height="64">
+    <div class="rise name" style="animation-delay: 80ms">
+      <h1>Ghassan Hani</h1>
+      <p>Senior Product Designer</p>
+    </div>
+    <p class="rise bio" style="animation-delay: 160ms">I design apps in Barcelona, then build and ship them with Claude.</p>
+    <nav class="rise contact" aria-label="Contact" style="animation-delay: 240ms">
+      <a href="https://www.linkedin.com/in/ghassanhani0/" target="_blank" rel="noopener">LinkedIn</a><span aria-hidden="true">·</span>
+      <a href="https://wa.me/34617309488" target="_blank" rel="noopener">WhatsApp</a><span aria-hidden="true">·</span>
+      <a href="mailto:ghassanhani0@gmail.com">Email</a>
     </nav>
   </header>
 
-  <a class="feature rise" style="animation-delay:300ms" href="https://seeraclo.com" target="_blank" rel="noopener">
-    <small>New · Join the waitlist</small>
-    <strong>Seera</strong>
-    <p>My newest brand is on the way. Get on the list and be first in when it opens.</p>
-    <span class="cta">Visit seeraclo.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-
-  <section class="rise" style="animation-delay:380ms" aria-labelledby="apps">
-    <h2 id="apps">My apps</h2>
-    <a class="link" href="https://gymcoapp.com" target="_blank" rel="noopener">
-      <span class="icon"><img src="assets/links/gymco.png" alt=""></span>
-      <span class="text"><strong>Gymco</strong><span>Diet and training for lifters</span></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-    </a>
-    <a class="link" href="https://gsanhani.com/#maknoon">
-      <span class="icon"><img src="assets/links/maknoon.png" alt=""></span>
-      <span class="text"><strong>Maknoon</strong><span>The Quran, hadith and tafsir, linked to their sources</span></span>
-      <span class="tag">Soon</span>
+  <section class="links-list rise" style="animation-delay: 320ms" aria-label="Seera">
+    <a class="lnk feature" href="https://seeraclo.com" target="_blank" rel="noopener">
+      <small>New · Join the waitlist</small>
+      <strong>Seera</strong>
+      <span class="sub">My newest brand is on the way. Get on the list and be first in when it opens.</span>
+      <span class="row">Visit seeraclo.com <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </section>
 
-  <section class="rise" style="animation-delay:440ms" aria-labelledby="work">
-    <h2 id="work">Work with me</h2>
-    <a class="link" href="https://wa.me/34617309488" target="_blank" rel="noopener">
-      <span class="icon" style="background:#25D366;color:#fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></span>
-      <span class="text"><strong>Message me on WhatsApp</strong><span>The fastest way to start a project</span></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+  <section class="links-list rise" style="animation-delay: 400ms" aria-labelledby="apps">
+    <h2 id="apps">Apps</h2>
+    <a class="lnk" href="https://gymcoapp.com" target="_blank" rel="noopener">
+      <span class="ic"><img src="assets/links/gymco.png" alt=""></span>
+      <span class="tx"><strong>Gymco</strong><span class="sub">Diet and training for lifters</span></span>
+      <svg class="go" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="lnk" href="./#maknoon">
+      <span class="ic"><img src="assets/links/maknoon.png" alt=""></span>
+      <span class="tx"><strong>Maknoon</strong><span class="sub">The Quran, hadith and tafsir, linked to their sources</span></span>
+      <span class="soon">Soon</span>
     </a>
   </section>
 
-  <footer>© 2026 Ghassan Hani · Barcelona · <a href="https://gsanhani.com">gsanhani.com</a></footer>
+  <section class="links-list rise" style="animation-delay: 480ms" aria-labelledby="talk">
+    <h2 id="talk">Work with me</h2>
+    <a class="lnk" href="https://wa.me/34617309488" target="_blank" rel="noopener">
+      <span class="ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+      <span class="tx"><strong>Message me on WhatsApp</strong><span class="sub">The fastest way to start a project</span></span>
+      <svg class="go" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <footer class="foot"><span>© 2026 Ghassan Hani · Barcelona</span><nav aria-label="Site"><a href="./">gsanhani.com</a></nav></footer>
 </main>
 </body>
 </html>
