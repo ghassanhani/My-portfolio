@@ -172,12 +172,10 @@ ${list.length ? gallery(list, { eagerFirst: true }) : '<p class="note">Photos ar
 // vivo × 500px
 {
   const body = `<div class="wrap"><header class="page-head"><p class="eyebrow">Case study · vivo × 500px</p><h1>20 days in Barcelona with the vivo X500 Pro Max</h1><p>A field test of the vivo X500 Pro Max for 500px, covering Barcelona street, architecture and landmarks.</p></header>
-<div class="facts" style="margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="facts" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))">
   <div><h3>Brief</h3><p style="margin:0;font-size:15px;line-height:24px">Put the phone through 20 days of real work in Barcelona and publish the results on 500px and Instagram.</p></div>
   <div><h3>Approach</h3><p style="margin:0;font-size:15px;line-height:24px">Plan around light rather than a shot list: clear mornings for facades and landmarks, afternoons for street life and murals, sunset and blue hour from the Bunkers and Barceloneta.</p></div>
-  <div><h3>Output</h3><p style="margin:0;font-size:15px;line-height:24px">A Barcelona series of street, architecture and landmark images, published on 500px and Instagram.</p></div>
 </div>
-<p class="prose" style="margin-top:28px"><b style="color:var(--ink);font-weight:500">What the phone handled well:</b> the zoom range, from wide street scenes to tight details across the street, and low light at dusk.</p>
 <section class="section">${vivo.length ? gallery(vivo, { eagerFirst: true }) : '<p class="note">The series is being added.</p>'}</section></div>`;
   write('projects/vivo-500px/index.html', layout({ slug: 'projects/vivo-500px', title: 'vivo × 500px case study — Ghassan Hani Photography', desc: 'A 20-day field test of the vivo X500 Pro Max for 500px: Barcelona street, architecture and landmarks.', og: await og('vivo-500px', vivo[0] || firstOf('urban')), body }));
 }
