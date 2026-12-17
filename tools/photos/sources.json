@@ -1,0 +1,159 @@
+{
+ "_readme": "Source file for each photo id, relative to the root passed to build.mjs. Optional crop: fractions to trim from each side.",
+ "pexels_root": "Pexels originals are downloaded from https://images.pexels.com/photos/<ID>/pexels-photo-<ID>.jpeg into <root>/pexels/",
+ "sources": {
+  "dst-paraglider": {
+   "src": "pexels/36530316.jpeg"
+  },
+  "dst-camels": {
+   "src": "pexels/41031377.jpeg"
+  },
+  "dst-frost-forest": {
+   "src": "pexels/36454631.jpeg"
+  },
+  "dst-colosseum": {
+   "src": "pexels/33345067.jpeg"
+  },
+  "dst-rider-pyramid": {
+   "src": "pexels/40881895.jpeg"
+  },
+  "dst-chalet": {
+   "src": "pexels/36447513.jpeg"
+  },
+  "dst-bracciano": {
+   "src": "pexels/32990699.jpeg"
+  },
+  "dst-mirror": {
+   "src": "pexels/36447539.jpeg"
+  },
+  "dst-pyramids": {
+   "src": "pexels/40688270.jpeg"
+  },
+  "dst-hill-town": {
+   "src": "pexels/33116387.jpeg"
+  },
+  "dst-lone-tree": {
+   "src": "pexels/36551723.jpeg"
+  },
+  "dst-bell-tower": {
+   "src": "pexels/32976769.jpeg"
+  },
+  "dst-desert": {
+   "src": "pexels/40802023.jpeg"
+  },
+  "dst-dusk-curve": {
+   "src": "pexels/33102265.jpeg"
+  },
+  "dst-koln": {
+   "src": "Photos/Lightroom/IMG_5732-2.jpg"
+  },
+  "dst-alley": {
+   "src": "Photos/Lightroom/IMG_0431.HEIC"
+  },
+  "aer-lake-panorama": {
+   "src": "Photos/Lightroom/DJI_20251230124642_0049_D.JPG"
+  },
+  "aer-lake-mountain": {
+   "src": "Photos/Lightroom/DJI_20251230124646_0050_D.JPG"
+  },
+  "aer-shoreline": {
+   "src": "Photos/Lightroom/DJI_20251230154243_0086_D.JPG"
+  },
+  "aer-snow-valley": {
+   "src": "Photos/Lightroom/DJI_20251228161754_0031_D.JPG"
+  },
+  "aer-snow-roofs": {
+   "src": "Photos/Lightroom/DJI_20251228161823_0032_D.JPG"
+  },
+  "aer-green-valley": {
+   "src": "pexels/33185875.jpeg"
+  },
+  "aer-nemi": {
+   "src": "pexels/32947647.jpeg"
+  },
+  "aer-nemi-panorama": {
+   "src": "pexels/32934074.jpeg"
+  },
+  "aer-gulls": {
+   "src": "pexels/40909317.jpeg"
+  },
+  "urb-barceloneta-dusk": {
+   "src": "vivo/5/Final/No water mark/IMG_20261212_174206.jpg"
+  },
+  "urb-w-hotel": {
+   "src": "vivo/5/Final/No water mark/IMG_20261212_133121.jpg"
+  },
+  "urb-ferris": {
+   "src": "vivo/5/Final/No water mark/IMG_20261212_124733.jpg"
+  },
+  "urb-swing": {
+   "src": "vivo/5/Final/No water mark/IMG_20261212_125734.jpg"
+  },
+  "urb-carousel": {
+   "src": "vivo/5/Final/No water mark/IMG_20261212_125601.jpg"
+  },
+  "urb-motorcyclists": {
+   "src": "vivo/5/Final/No water mark/IMG_20261127_122307.jpg"
+  },
+  "urb-doberman": {
+   "src": "vivo/5/Final/No water mark/IMG_20261127_144239.jpg"
+  },
+  "urb-activist": {
+   "src": "vivo/5/Final/No water mark/IMG_20261127_144557.jpg"
+  },
+  "urb-boxer": {
+   "src": "vivo/5/Final/No water mark/IMG_20261127_161410.jpg"
+  },
+  "urb-silhouette": {
+   "src": "vivo/5/Final/No water mark/IMG_20261127_155427.jpg"
+  },
+  "urb-beach": {
+   "src": "vivo/5/Final/No water mark/IMG_20261212_131737_1.jpg"
+  },
+  "urb-arc": {
+   "src": "vivo/Best_Picks/2_vivo/IMG_20261127_121702.jpg"
+  },
+  "urb-dome": {
+   "src": "vivo/Best_Picks/2_vivo/IMG_20261127_151825.jpg"
+  },
+  "urb-golden-alley": {
+   "src": "vivo/Best_Picks/2_vivo/3_5/IMG_20261127_164520.jpg"
+  },
+  "urb-gothic-football": {
+   "src": "vivo/Best_Picks/2_vivo/3_5/IMG_20261127_160226.jpg"
+  },
+  "urb-street-portrait": {
+   "src": "vivo/Best_Picks/2_vivo/3_5/IMG_20261127_154132.jpg"
+  },
+  "urb-sagrada": {
+   "src": "vivo/Best_Picks/2_vivo/IMG_20261126_170521.jpg"
+  },
+  "urb-bunkers-crowd": {
+   "src": "vivo/Best_Picks/IMG_20261126_172456.jpg"
+  },
+  "urb-tibidabo": {
+   "src": "vivo/Best_Picks/IMG_20261126_165732.jpg",
+   "crop": {
+    "bottom": 0.08
+   }
+  },
+  "urb-glass-tower": {
+   "src": "pexels/33285985.jpeg"
+  },
+  "urb-novotel": {
+   "src": "pexels/33330666.jpeg"
+  },
+  "urb-geometric": {
+   "src": "pexels/33300082.jpeg"
+  },
+  "urb-blue-facade": {
+   "src": "pexels/32964064.jpeg"
+  },
+  "urb-tower-sky": {
+   "src": "pexels/33403819.jpeg"
+  },
+  "about-headshot": {
+   "src": "Photos/Lightroom/Headshots_2_12_20250624_Gsan.jpg"
+  }
+ }
+}

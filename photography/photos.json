@@ -1,0 +1,539 @@
+{
+ "_readme": "One file for every photo on the site. Add a photo: add its source to tools/photos/sources.json, an entry here, then run `node tools/photos/build.mjs <source root>`. w/h are filled by the script; entries without them are not shown yet. 'selected' is the order in Selected work on the landing page.",
+ "photos": [
+  {
+   "id": "dst-paraglider",
+   "category": "destinations",
+   "title": "Paraglider over the Alps",
+   "location": "Bernese Oberland, Switzerland",
+   "order": 1,
+   "w": 2560,
+   "h": 1707,
+   "selected": 2
+  },
+  {
+   "id": "dst-camels",
+   "category": "destinations",
+   "title": "Camel caravan at Giza",
+   "location": "Giza, Egypt",
+   "order": 2,
+   "w": 2560,
+   "h": 1707,
+   "selected": 5
+  },
+  {
+   "id": "dst-frost-forest",
+   "category": "destinations",
+   "title": "Frosted forest and cabins",
+   "location": "Swiss Alps, Switzerland",
+   "order": 3,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "dst-colosseum",
+   "category": "destinations",
+   "title": "The Colosseum at sunset",
+   "location": "Rome, Italy",
+   "order": 4,
+   "w": 2560,
+   "h": 1707,
+   "selected": 8
+  },
+  {
+   "id": "dst-rider-pyramid",
+   "category": "destinations",
+   "title": "Rider and the Great Pyramid",
+   "location": "Giza, Egypt",
+   "order": 5,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "dst-chalet",
+   "category": "destinations",
+   "title": "Chalet in the frost",
+   "location": "Swiss Alps, Switzerland",
+   "order": 6,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "dst-bracciano",
+   "category": "destinations",
+   "title": "Lago di Bracciano at dusk",
+   "location": "Lazio, Italy",
+   "order": 7,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "dst-mirror",
+   "category": "destinations",
+   "title": "Winter in a road mirror",
+   "location": "Swiss Alps, Switzerland",
+   "order": 8,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "dst-pyramids",
+   "category": "destinations",
+   "title": "The Giza pyramids",
+   "location": "Giza, Egypt",
+   "order": 9,
+   "w": 2560,
+   "h": 1707,
+   "hidden": true
+  },
+  {
+   "id": "dst-hill-town",
+   "category": "destinations",
+   "title": "Hill town in stone",
+   "location": "Lazio, Italy",
+   "order": 10,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "dst-lone-tree",
+   "category": "destinations",
+   "title": "Lone tree in hoarfrost",
+   "location": "Swiss Alps, Switzerland",
+   "order": 11,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "dst-bell-tower",
+   "category": "destinations",
+   "title": "Bell tower at sunset",
+   "location": "Rome, Italy",
+   "order": 12,
+   "w": 1574,
+   "h": 2560,
+   "hidden": true
+  },
+  {
+   "id": "dst-desert",
+   "category": "destinations",
+   "title": "Desert horizon",
+   "location": "Western Desert, Egypt",
+   "order": 13,
+   "w": 2560,
+   "h": 1707,
+   "hidden": true
+  },
+  {
+   "id": "dst-dusk-curve",
+   "category": "destinations",
+   "title": "Dusk curve",
+   "location": "Lazio, Italy",
+   "order": 14,
+   "w": 2560,
+   "h": 1707,
+   "hidden": true
+  },
+  {
+   "id": "dst-koln",
+   "category": "destinations",
+   "title": "Köln Hauptbahnhof at night",
+   "location": "Cologne, Germany",
+   "order": 15,
+   "w": null,
+   "h": null
+  },
+  {
+   "id": "dst-alley",
+   "category": "destinations",
+   "title": "Old-town alley",
+   "location": "Europe",
+   "order": 16,
+   "w": null,
+   "h": null,
+   "todo": "confirm location"
+  },
+  {
+   "id": "aer-lake-panorama",
+   "category": "aerial",
+   "title": "Alpine lake panorama",
+   "location": "Switzerland",
+   "order": 17,
+   "w": null,
+   "h": null,
+   "selected": 1,
+   "hero": true
+  },
+  {
+   "id": "aer-lake-mountain",
+   "category": "aerial",
+   "title": "Lake and snowy peak",
+   "location": "Switzerland",
+   "order": 18,
+   "w": null,
+   "h": null
+  },
+  {
+   "id": "aer-shoreline",
+   "category": "aerial",
+   "title": "Turquoise shoreline, top-down",
+   "location": "Switzerland",
+   "order": 19,
+   "w": null,
+   "h": null,
+   "selected": 4
+  },
+  {
+   "id": "aer-snow-valley",
+   "category": "aerial",
+   "title": "Snowy valley",
+   "location": "Switzerland",
+   "order": 20,
+   "w": null,
+   "h": null
+  },
+  {
+   "id": "aer-snow-roofs",
+   "category": "aerial",
+   "title": "Snowy rooftops, top-down",
+   "location": "Switzerland",
+   "order": 21,
+   "w": null,
+   "h": null
+  },
+  {
+   "id": "aer-green-valley",
+   "category": "aerial",
+   "title": "Green valley from above",
+   "location": "Lazio, Italy",
+   "order": 22,
+   "w": 2560,
+   "h": 1707,
+   "selected": 6
+  },
+  {
+   "id": "aer-nemi",
+   "category": "aerial",
+   "title": "Lake Nemi",
+   "location": "Lazio, Italy",
+   "order": 23,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "aer-nemi-panorama",
+   "category": "aerial",
+   "title": "Lake Nemi panorama",
+   "location": "Lazio, Italy",
+   "order": 24,
+   "w": 2560,
+   "h": 1707
+  },
+  {
+   "id": "aer-gulls",
+   "category": "aerial",
+   "title": "Gulls over the rocks, top-down",
+   "location": "Coastline",
+   "order": 25,
+   "w": 2560,
+   "h": 1707,
+   "todo": "confirm location"
+  },
+  {
+   "id": "urb-barceloneta-dusk",
+   "category": "urban",
+   "title": "Barceloneta and the W at dusk",
+   "location": "Barcelona, Spain",
+   "order": 26,
+   "w": null,
+   "h": null,
+   "selected": 3,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-w-hotel",
+   "category": "urban",
+   "title": "The W hotel",
+   "location": "Barcelona, Spain",
+   "order": 27,
+   "w": null,
+   "h": null,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-ferris",
+   "category": "urban",
+   "title": "Ferris wheel, warm light",
+   "location": "Barcelona, Spain",
+   "order": 28,
+   "w": null,
+   "h": null,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-swing",
+   "category": "urban",
+   "title": "Swing ride against blue sky",
+   "location": "Barcelona, Spain",
+   "order": 29,
+   "w": null,
+   "h": null,
+   "hidden": true
+  },
+  {
+   "id": "urb-carousel",
+   "category": "urban",
+   "title": "Carousel",
+   "location": "Barcelona, Spain",
+   "order": 30,
+   "w": null,
+   "h": null,
+   "hidden": true
+  },
+  {
+   "id": "urb-motorcyclists",
+   "category": "urban",
+   "title": "Motorcyclists",
+   "location": "Barcelona, Spain",
+   "order": 31,
+   "w": null,
+   "h": null,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-doberman",
+   "category": "urban",
+   "title": "Doberman mural",
+   "location": "Barcelona, Spain",
+   "order": 32,
+   "w": null,
+   "h": null
+  },
+  {
+   "id": "urb-activist",
+   "category": "urban",
+   "title": "Activist mural",
+   "location": "Barcelona, Spain",
+   "order": 33,
+   "w": null,
+   "h": null,
+   "hidden": true
+  },
+  {
+   "id": "urb-boxer",
+   "category": "urban",
+   "title": "Boxer mural",
+   "location": "Barcelona, Spain",
+   "order": 34,
+   "w": null,
+   "h": null,
+   "projects": [
+    "vivo-500px"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "urb-silhouette",
+   "category": "urban",
+   "title": "Silhouette",
+   "location": "Barcelona, Spain",
+   "order": 35,
+   "w": null,
+   "h": null,
+   "projects": [
+    "vivo-500px"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "urb-beach",
+   "category": "urban",
+   "title": "Barceloneta beach",
+   "location": "Barcelona, Spain",
+   "order": 36,
+   "w": null,
+   "h": null,
+   "hidden": true
+  },
+  {
+   "id": "urb-arc",
+   "category": "urban",
+   "title": "Arc de Triomf",
+   "location": "Barcelona, Spain",
+   "order": 37,
+   "w": null,
+   "h": null,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-dome",
+   "category": "urban",
+   "title": "Dome building",
+   "location": "Barcelona, Spain",
+   "order": 38,
+   "w": null,
+   "h": null,
+   "hidden": true
+  },
+  {
+   "id": "urb-golden-alley",
+   "category": "urban",
+   "title": "Golden alley",
+   "location": "Barcelona, Spain",
+   "order": 39,
+   "w": null,
+   "h": null,
+   "selected": 7,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-gothic-football",
+   "category": "urban",
+   "title": "Football in the Gothic Quarter",
+   "location": "Barcelona, Spain",
+   "order": 40,
+   "w": null,
+   "h": null,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-street-portrait",
+   "category": "urban",
+   "title": "Street portrait",
+   "location": "Barcelona, Spain",
+   "order": 41,
+   "w": null,
+   "h": null
+  },
+  {
+   "id": "urb-sagrada",
+   "category": "urban",
+   "title": "Sagrada Família through the pines",
+   "location": "Barcelona, Spain",
+   "order": 42,
+   "w": null,
+   "h": null,
+   "selected": 9,
+   "projects": [
+    "vivo-500px"
+   ]
+  },
+  {
+   "id": "urb-bunkers-crowd",
+   "category": "urban",
+   "title": "Bunkers del Carmel at sunset",
+   "location": "Barcelona, Spain",
+   "order": 43,
+   "w": null,
+   "h": null,
+   "hidden": true
+  },
+  {
+   "id": "urb-tibidabo",
+   "category": "urban",
+   "title": "Tibidabo",
+   "location": "Barcelona, Spain",
+   "order": 44,
+   "w": null,
+   "h": null,
+   "todo": "check the watermark strip is fully cropped",
+   "hidden": true
+  },
+  {
+   "id": "urb-glass-tower",
+   "category": "urban",
+   "title": "Glass tower",
+   "location": "Barcelona, Spain",
+   "order": 45,
+   "w": 2560,
+   "h": 1683
+  },
+  {
+   "id": "urb-novotel",
+   "category": "urban",
+   "title": "Novotel in blue",
+   "location": "Barcelona, Spain",
+   "order": 46,
+   "w": 2560,
+   "h": 1584
+  },
+  {
+   "id": "urb-geometric",
+   "category": "urban",
+   "title": "Geometric facade",
+   "location": "Barcelona, Spain",
+   "order": 47,
+   "w": 2560,
+   "h": 1707,
+   "hidden": true
+  },
+  {
+   "id": "urb-blue-facade",
+   "category": "urban",
+   "title": "Blue facade",
+   "location": "Barcelona, Spain",
+   "order": 48,
+   "w": 2560,
+   "h": 1707,
+   "hidden": true
+  },
+  {
+   "id": "urb-tower-sky",
+   "category": "urban",
+   "title": "Tower and storm sky",
+   "location": "Barcelona, Spain",
+   "order": 49,
+   "w": 2560,
+   "h": 1707,
+   "hidden": true
+  },
+  {
+   "id": "about-headshot",
+   "category": "about",
+   "title": "Ghassan Hani",
+   "location": "Barcelona, Spain",
+   "order": 50,
+   "w": null,
+   "h": null
+  }
+ ],
+ "videos": [
+  {
+   "id": "drone-montage",
+   "title": "Switzerland, Dolomites and Venice from above",
+   "location": "Switzerland · Italy",
+   "src": "assets/video/drone-montage-1080.mp4",
+   "poster": "assets/video/drone-montage-poster.jpg",
+   "w": 1080,
+   "h": 1920,
+   "duration": 60,
+   "featured": true,
+   "source": "Drone/Drone_Montage_9x16_noMusic.mp4"
+  },
+  {
+   "id": "montserrat",
+   "title": "Montserrat",
+   "location": "Catalonia, Spain",
+   "src": "assets/video/montserrat-1080.mp4",
+   "poster": "assets/video/montserrat-poster.jpg",
+   "w": 1080,
+   "h": 1920,
+   "duration": 32,
+   "source": "Drone montserra/Montserrat_graded_v2.mp4"
+  }
+ ]
+}
