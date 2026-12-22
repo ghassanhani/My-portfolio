@@ -227,7 +227,7 @@ if (HAS_FILM) {
   const headEl = head;
   const body = `${headEl({ top: ['About', 'Barcelona · Europe & the Gulf'], title: 'About', n: '/Ghassan Hani', intro: 'Photographer and filmmaker for tourism boards, brands and agencies.' })}
 <div class="split pad">
-  ${shot ? picture(shot, { sizes: '(max-width: 860px) 100vw, 40vw', eager: true, cls: '' }).replace('<img ', '<img class="headshot" ') : `<img class="headshot" src="/assets/portrait.jpg" alt="Ghassan Hani" width="252" height="256">`}
+  <img class="headshot" src="/assets/cv/portrait.jpg" alt="Ghassan Hani" width="440" height="432">
   <div>
     <div class="prose"><p>I'm a photographer and filmmaker based in Barcelona, working across Europe and the Gulf. I shoot destination and tourism content, brand and campaign photography, and short-form video for social.</p>
     <p>I'm also a senior product designer, which shapes how I work: a clear brief, an organised shoot and delivery that's ready to use on every channel.</p></div>
