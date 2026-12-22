@@ -117,7 +117,7 @@ const video = (v, { id, autoplay = true } = {}) => exists(v.src)
   ? `<div class="phone"><video id="${id || v.id}" src="${BASE}/${v.src}"${exists(v.poster) ? ` poster="${BASE}/${v.poster}"` : ''} muted playsinline loop preload="metadata"${autoplay ? ' autoplay' : ''} width="${v.w}" height="${v.h}" aria-label="${esc(v.title)}"></video></div>`
   : `<div class="phone"><div class="poster">${esc(v.title)}<br>Film coming soon</div></div>`;
 
-const hero = ready.find((p) => p.hero && !p.hidden) || byId('dst-paraglider');
+const hero = ready.find((p) => p.hero && !p.hidden && p.category !== 'aerial') || byId('urb-barceloneta-dusk') || byId('dst-paraglider');
 const firstOf = (c) => inCat(c)[0];
 const vivo = visible.filter((p) => (p.projects || []).includes('vivo-500px')).concat(ready.filter((p) => p.hidden && (p.projects || []).includes('vivo-500px'))).slice(0, 10);
 const reel = data.videos.find((v) => v.featured) || data.videos[0];
@@ -193,7 +193,7 @@ const reel = data.videos.find((v) => v.featured) || data.videos[0];
 </section>`;
   const intro = `<div class="intro" aria-hidden="true">${[0, 1, 2].map(() => `<div class="row"><div class="track">${'<span>Ghassan Hani</span>'.repeat(8)}</div></div>`).join('')}</div>
 <script>try{if(sessionStorage.getItem('ph-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen');else sessionStorage.setItem('ph-intro','1')}catch(e){}</script>`;
-  write('index.html', layout({ slug: '', title: 'Ghassan Hani — Commercial & destination photographer and filmmaker', desc: 'Commercial and destination photographer and filmmaker in Barcelona, working across Europe and the Gulf. Destination, aerial, urban and short-form video.', og: await og('home', hero), body, preload, intro }));
+  write('index.html', layout({ slug: '', title: 'Ghassan Hani — Commercial & destination photographer and filmmaker', desc: 'Commercial and destination photographer and filmmaker in Barcelona, working across Europe and the Gulf. Destination, aerial, urban and short-form video.', og: await og('home', hero), body, intro }));
 }
 
 // Category pages

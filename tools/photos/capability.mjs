@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
 const data = JSON.parse(fs.readFileSync(path.join(site, 'photos.json'), 'utf8'));
 const ready = data.photos.filter((p) => p.w && !p.hidden && p.category !== 'about');
 const pick = (c, n) => ready.filter((p) => p.category === c).sort((a, b) => (a.selected || 99) - (b.selected || 99) || a.order - b.order).slice(0, n);
-const shots = [...pick('destinations', 2), ...pick('aerial', 2), ...pick('urban', 2)];
+const shots = [...pick('destinations', 3), ...pick('urban', 3)];
 const img = (p) => pathToFileURL(path.join(site, `assets/img/${p.id}-1280.jpg`)).href;
 const head = data.photos.find((p) => p.id === 'about-headshot' && p.w);
 const portrait = pathToFileURL(head ? path.join(site, 'assets/img/about-headshot-640.jpg') : path.join(repo, 'assets/portrait.jpg')).href;
