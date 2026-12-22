@@ -16,7 +16,7 @@ const pick = (c, n) => ready.filter((p) => p.category === c).sort((a, b) => (a.s
 const shots = [...pick('destinations', 3), ...pick('urban', 3)];
 const img = (p) => pathToFileURL(path.join(site, `assets/img/${p.id}-1280.jpg`)).href;
 const head = data.photos.find((p) => p.id === 'about-headshot' && p.w);
-const portrait = pathToFileURL(head ? path.join(site, 'assets/img/about-headshot-640.jpg') : path.join(repo, 'assets/portrait.jpg')).href;
+const portrait = pathToFileURL(path.join(repo, 'assets/cv/portrait.jpg')).href;
 
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
