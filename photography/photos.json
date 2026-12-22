@@ -140,8 +140,8 @@
    "title": "Köln Hauptbahnhof at night",
    "location": "Cologne, Germany",
    "order": 15,
-   "w": null,
-   "h": null
+   "w": 2560,
+   "h": 1440
   },
   {
    "id": "dst-alley",
@@ -149,8 +149,8 @@
    "title": "Old-town alley",
    "location": "Europe",
    "order": 16,
-   "w": null,
-   "h": null,
+   "w": 1920,
+   "h": 2560,
    "todo": "confirm location"
   },
   {
@@ -159,8 +159,8 @@
    "title": "Alpine lake panorama",
    "location": "Switzerland",
    "order": 17,
-   "w": null,
-   "h": null,
+   "w": 2560,
+   "h": 1440,
    "selected": 1,
    "hero": true
   },
@@ -170,8 +170,8 @@
    "title": "Lake and snowy peak",
    "location": "Switzerland",
    "order": 18,
-   "w": null,
-   "h": null
+   "w": 2560,
+   "h": 1440
   },
   {
    "id": "aer-shoreline",
@@ -179,8 +179,8 @@
    "title": "Turquoise shoreline, top-down",
    "location": "Switzerland",
    "order": 19,
-   "w": null,
-   "h": null,
+   "w": 2560,
+   "h": 1440,
    "selected": 4
   },
   {
@@ -189,8 +189,8 @@
    "title": "Snowy valley",
    "location": "Switzerland",
    "order": 20,
-   "w": null,
-   "h": null
+   "w": 2560,
+   "h": 1440
   },
   {
    "id": "aer-snow-roofs",
@@ -198,8 +198,8 @@
    "title": "Snowy rooftops, top-down",
    "location": "Switzerland",
    "order": 21,
-   "w": null,
-   "h": null
+   "w": 2560,
+   "h": 1440
   },
   {
    "id": "aer-green-valley",
@@ -245,8 +245,8 @@
    "title": "Barceloneta and the W at dusk",
    "location": "Barcelona, Spain",
    "order": 26,
-   "w": null,
-   "h": null,
+   "w": 2560,
+   "h": 1917,
    "selected": 3,
    "projects": [
     "vivo-500px"
@@ -258,8 +258,8 @@
    "title": "The W hotel",
    "location": "Barcelona, Spain",
    "order": 27,
-   "w": null,
-   "h": null,
+   "w": 1917,
+   "h": 2560,
    "projects": [
     "vivo-500px"
    ]
@@ -270,8 +270,8 @@
    "title": "Ferris wheel, warm light",
    "location": "Barcelona, Spain",
    "order": 28,
-   "w": null,
-   "h": null,
+   "w": 1920,
+   "h": 2560,
    "projects": [
     "vivo-500px"
    ]
@@ -282,8 +282,8 @@
    "title": "Swing ride against blue sky",
    "location": "Barcelona, Spain",
    "order": 29,
-   "w": null,
-   "h": null,
+   "w": 2102,
+   "h": 2560,
    "hidden": true
   },
   {
@@ -292,8 +292,8 @@
    "title": "Carousel",
    "location": "Barcelona, Spain",
    "order": 30,
-   "w": null,
-   "h": null,
+   "w": 1925,
+   "h": 2560,
    "hidden": true
   },
   {
@@ -302,8 +302,8 @@
    "title": "Motorcyclists",
    "location": "Barcelona, Spain",
    "order": 31,
-   "w": null,
-   "h": null,
+   "w": 2560,
+   "h": 1925,
    "projects": [
     "vivo-500px"
    ]
@@ -314,8 +314,8 @@
    "title": "Doberman mural",
    "location": "Barcelona, Spain",
    "order": 32,
-   "w": null,
-   "h": null
+   "w": 1925,
+   "h": 2560
   },
   {
    "id": "urb-activist",
@@ -323,8 +323,8 @@
    "title": "Activist mural",
    "location": "Barcelona, Spain",
    "order": 33,
-   "w": null,
-   "h": null,
+   "w": 1925,
+   "h": 2560,
    "hidden": true
   },
   {
@@ -333,8 +333,8 @@
    "title": "Boxer mural",
    "location": "Barcelona, Spain",
    "order": 34,
-   "w": null,
-   "h": null,
+   "w": 1782,
+   "h": 2560,
    "projects": [
     "vivo-500px"
    ],
@@ -346,8 +346,8 @@
    "title": "Silhouette",
    "location": "Barcelona, Spain",
    "order": 35,
-   "w": null,
-   "h": null,
+   "w": 1928,
+   "h": 2560,
    "projects": [
     "vivo-500px"
    ],
@@ -359,8 +359,8 @@
    "title": "Barceloneta beach",
    "location": "Barcelona, Spain",
    "order": 36,
-   "w": null,
-   "h": null,
+   "w": 2560,
+   "h": 1917,
    "hidden": true
   },
   {
@@ -369,8 +369,8 @@
    "title": "Arc de Triomf",
    "location": "Barcelona, Spain",
    "order": 37,
-   "w": null,
-   "h": null,
+   "w": 1917,
+   "h": 2560,
    "projects": [
     "vivo-500px"
    ]
@@ -381,8 +381,8 @@
    "title": "Dome building",
    "location": "Barcelona, Spain",
    "order": 38,
-   "w": null,
-   "h": null,
+   "w": 1925,
+   "h": 2560,
    "hidden": true
   },
   {
@@ -391,8 +391,8 @@
    "title": "Golden alley",
    "location": "Barcelona, Spain",
    "order": 39,
-   "w": null,
-   "h": null,
+   "w": 1925,
+   "h": 2560,
    "selected": 7,
    "projects": [
     "vivo-500px"
@@ -404,8 +404,8 @@
    "title": "Football in the Gothic Quarter",
    "location": "Barcelona, Spain",
    "order": 40,
-   "w": null,
-   "h": null,
+   "w": 1925,
+   "h": 2560,
    "projects": [
     "vivo-500px"
    ]
@@ -416,8 +416,8 @@
    "title": "Street portrait",
    "location": "Barcelona, Spain",
    "order": 41,
-   "w": null,
-   "h": null
+   "w": 1920,
+   "h": 2560
   },
   {
    "id": "urb-sagrada",
@@ -425,8 +425,8 @@
    "title": "Sagrada Família through the pines",
    "location": "Barcelona, Spain",
    "order": 42,
-   "w": null,
-   "h": null,
+   "w": 1920,
+   "h": 2560,
    "selected": 9,
    "projects": [
     "vivo-500px"
@@ -438,8 +438,8 @@
    "title": "Bunkers del Carmel at sunset",
    "location": "Barcelona, Spain",
    "order": 43,
-   "w": null,
-   "h": null,
+   "w": 2560,
+   "h": 1928,
    "hidden": true
   },
   {
@@ -448,9 +448,8 @@
    "title": "Tibidabo",
    "location": "Barcelona, Spain",
    "order": 44,
-   "w": null,
-   "h": null,
-   "todo": "check the watermark strip is fully cropped",
+   "w": 1891,
+   "h": 2560,
    "hidden": true
   },
   {
@@ -507,8 +506,8 @@
    "title": "Ghassan Hani",
    "location": "Barcelona, Spain",
    "order": 50,
-   "w": null,
-   "h": null
+   "w": 1707,
+   "h": 2560
   }
  ],
  "videos": [
