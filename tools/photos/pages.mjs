@@ -123,18 +123,20 @@ const poster = (v) => exists(v.poster) ? `<img src="${BASE}/${v.poster}" alt="${
 
 // Landing
 {
-  let sel = ready.filter((p) => p.selected && !p.hidden && p.category !== 'aerial').sort((a, b) => a.selected - b.selected);
+  const spreadIds = ['urb-barceloneta-dusk', 'urb-gothic-football'];
+  let sel = ready.filter((p) => p.selected && !p.hidden && p.category !== 'aerial' && !spreadIds.includes(p.id)).sort((a, b) => a.selected - b.selected);
   // Until every pick is built: keep at least 2 per category and 9 in total, from what is ready.
   for (const c of ['destinations', 'urban']) {
-    for (const p of inCat(c)) { if (sel.filter((s) => s.category === c).length >= 2) break; if (!sel.includes(p)) sel.push(p); }
+    for (const p of inCat(c)) { if (sel.filter((s) => s.category === c).length >= 2) break; if (!sel.includes(p) && !spreadIds.includes(p.id)) sel.push(p); }
   }
-  for (const p of visible.filter((p) => p.category !== 'about' && p.category !== 'aerial')) { if (sel.length >= 9) break; if (!sel.includes(p)) sel.push(p); }
+  for (const p of visible.filter((p) => p.category !== 'about' && p.category !== 'aerial')) { if (sel.length >= 9) break; if (!sel.includes(p) && !spreadIds.includes(p.id)) sel.push(p); }
   sel = sel.slice(0, 9);
   const heroSizes = '100vw';
   const preload = hero ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${[640, 1280, 2560].map((s) => `${BASE}/assets/img/${hero.id}-${s}.avif ${s}w`).join(', ')}" imagesizes="${heroSizes}" fetchpriority="high">\n` : '';
   const catCover = { destinations: firstOf('destinations'), urban: firstOf('urban') };
   const counts = { destinations: inCat('destinations').length, urban: inCat('urban').length };
-  const vivoShots = vivo.length ? vivo : ['urb-glass-tower', 'urb-novotel', 'urb-geometric', 'urb-tower-sky'].map(byId).filter(Boolean);
+  // Two different scenes for the vivo spread: a wide landmark and a vertical street shot.
+  const vivoShots = [byId('urb-barceloneta-dusk') || vivo[0], byId('urb-gothic-football') || vivo.find((p) => p.h > p.w && p.id !== 'urb-w-hotel')].filter(Boolean);
   // Mosaic: every visible photo, dealt into three columns; each column is doubled so it loops.
   const pool = ready.filter((p) => p.category !== 'about' && p.category !== 'aerial');
   const cols = [[], [], []]; pool.forEach((p, n) => cols[n % 3].push(p));
