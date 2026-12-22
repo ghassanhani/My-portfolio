@@ -4,6 +4,16 @@
   function onScroll() { if (top) top.classList.toggle('scrolled', window.scrollY > 4); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // Reveal sections as they enter the screen.
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+  // Remove the intro once it has played.
+  var intro = document.querySelector('.intro');
+  if (intro) setTimeout(function () { intro.remove(); }, 3400);
+
   var btn = document.querySelector('.menu-btn'), nav = document.querySelector('.ph-nav');
   if (btn && nav) btn.addEventListener('click', function () {
     var open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open ? 'true' : 'false');

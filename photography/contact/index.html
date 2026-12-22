@@ -17,18 +17,19 @@
 <link rel="icon" href="/assets/portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/photography/photo.css">
 </head>
 <body>
-<header class="ph-top"><div class="wrap">
-  <a class="brand" href="/photography">Ghassan Hani <span>Photography</span></a>
-  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ph-nav">Menu</button>
-  <nav class="ph-nav" id="ph-nav" aria-label="Photography"><a href="/photography/destinations">Destinations</a><a href="/photography/aerial">Aerial</a><a href="/photography/urban">Urban</a><a href="/photography/film">Film</a><a href="/photography/about">About</a><a class="cta" href="/photography/contact" aria-current="page">Contact</a></nav>
-</div></header>
+<header class="ph-top pad solid">
+  <a class="brand" href="/photography">Ghassan Hani<sup>PHOTO</sup></a>
+  <button type="button" class="menu-btn label" aria-expanded="false" aria-controls="ph-nav">Menu</button>
+  <nav class="ph-nav label" id="ph-nav" aria-label="Photography"><a href="/photography/destinations">Destinations</a><a href="/photography/aerial">Aerial</a><a href="/photography/urban">Urban</a><a href="/photography/film">Film</a><a href="/photography/about">About</a><a class="cta" href="/photography/contact" aria-current="page">Contact</a></nav>
+</header>
 <main>
-<div class="wrap"><header class="page-head"><p class="eyebrow">Contact</p><h1>Start an enquiry</h1><p>Tell me about the project and I'll reply within two working days.</p></header>
-<div class="split contact-split">
+<header class="head pad"><div class="top label"><span>Contact</span><span>Reply within two working days</span></div><h1 class="big">Enquire</h1>
+<div class="row"><span class="idx">/Start here</span><p>Tell me about the project: the place, the dates and what the images or films are for.</p></div></header>
+<div class="split contact-split pad">
   <form class="enquiry" id="enquiry">
     <label>Name<input name="name" autocomplete="name" required></label>
     <label>Company<input name="company" autocomplete="organization"></label>
@@ -37,16 +38,16 @@
     <label>Location<input name="location" placeholder="City, country"></label>
     <label>Budget range<select name="budget"><option value="">Choose one</option><option>Under €2,000</option><option>€2,000–5,000</option><option>€5,000–10,000</option><option>€10,000+</option><option>Not sure yet</option></select></label>
     <label class="full">Message<textarea name="message" required placeholder="What the images or films are for, where they'll be used, and anything else I should know."></textarea></label>
-    <div class="full btns"><button class="btn dark" type="submit">Send by email</button><button class="btn outline" type="button" id="send-wa">Send on WhatsApp</button></div>
+    <div class="full btns"><button class="btn fill label" type="submit">Send by email</button><button class="btn label" type="button" id="send-wa">Send on WhatsApp</button></div>
   </form>
   <aside class="direct">
-    <b>Or write directly</b>
+    <span class="label">Or write directly</span>
     <span>Email: <!--email_off--><a href="mailto:ghassanhani0@gmail.com">ghassanhani0@gmail.com</a><!--/email_off--></span>
     <span>WhatsApp: <a href="https://wa.me/34617309488" target="_blank" rel="noopener">+34 617 309 488</a></span>
     <span>Based in Barcelona · Europe &amp; the Gulf</span>
     <a href="/photography/assets/ghassan-hani-capability-statement.pdf" download>Download capability statement (PDF)</a>
   </aside>
-</div></div>
+</div>
 <script>
 (function () {
   var f = document.getElementById('enquiry');
@@ -66,10 +67,11 @@
 })();
 </script>
 </main>
-<footer class="ph-foot"><div class="wrap">
-  <span>© 2026 Ghassan Hani · Barcelona · Europe &amp; the Gulf</span>
-  <nav aria-label="More"><!--email_off--><a href="mailto:ghassanhani0@gmail.com">ghassanhani0@gmail.com</a><!--/email_off--><a href="https://wa.me/34617309488" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.pexels.com/@ghassan-hani-709938/" target="_blank" rel="noopener">Also on Pexels</a><a href="/">Product design</a></nav>
-</div></footer>
+<footer class="ph-foot">
+  <div class="cols label"><span>© 2026 · Barcelona · Europe &amp; the Gulf</span>
+  <nav aria-label="More"><!--email_off--><a href="mailto:ghassanhani0@gmail.com">ghassanhani0@gmail.com</a><!--/email_off--><a href="https://wa.me/34617309488" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.pexels.com/@ghassan-hani-709938/" target="_blank" rel="noopener">Also on Pexels</a><a href="/">Product design</a></nav></div>
+  <p class="mark" aria-hidden="true">Ghassan Hani</p>
+</footer>
 <script src="/photography/photo.js" defer></script>
 </body>
 </html>

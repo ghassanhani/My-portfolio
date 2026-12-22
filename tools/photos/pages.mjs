@@ -42,17 +42,17 @@ const SERVICES = [
 ];
 
 // <picture> with AVIF/WebP and a JPEG fallback; width/height stop layout shift.
-function picture(p, { sizes = '(max-width: 760px) 100vw, 33vw', eager = false, cls = '' } = {}) {
+function picture(p, { sizes = '(max-width: 760px) 100vw, 33vw', eager = false, cls = '', load = '' } = {}) {
   const set = (ext) => [640, 1280, 2560].map((s) => `${BASE}/assets/img/${p.id}-${s}.${ext} ${s}w`).join(', ');
   return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">` +
-    `<img src="${BASE}/assets/img/${p.id}-1280.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.title)}, ${esc(p.location)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
+    `<img src="${BASE}/assets/img/${p.id}-1280.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.title)}, ${esc(p.location)}"${eager ? ' fetchpriority="high"' : load ? ` loading="${load}"` : ' loading="lazy"'} decoding="async"></picture>`;
 }
 function gallery(list, opts = {}) {
   return `<div class="masonry">${list.map((p, n) => `<figure><button type="button" class="tile" data-full="${BASE}/assets/img/${p.id}-2560.jpg" data-srcset="${[1280, 2560].map((s) => `${BASE}/assets/img/${p.id}-${s}.jpg ${s}w`).join(', ')}" data-title="${esc(p.title)}" data-loc="${esc(p.location)}" aria-label="Open ${esc(p.title)}">` +
     picture(p, { eager: opts.eagerFirst && n < 3 }) + `</button><figcaption><b>${esc(p.title)}</b><span>${esc(p.location)}</span></figcaption></figure>`).join('')}</div>`;
 }
 
-function layout({ slug, title, desc, og, body, current, preload }) {
+function layout({ slug, title, desc, og, body, current, preload, intro }) {
   const url = `${ORIGIN}${BASE}${slug ? '/' + slug : ''}`;
   const nav = [['destinations', 'Destinations'], ['aerial', 'Aerial'], ['urban', 'Urban'], ['film', 'Film'], ['about', 'About']]
     .map(([s, n]) => `<a href="${BASE}/${s}"${current === s ? ' aria-current="page"' : ''}>${n}</a>`).join('');
@@ -75,28 +75,33 @@ function layout({ slug, title, desc, og, body, current, preload }) {
 <link rel="icon" href="/assets/portrait.jpg">
 ${preload || ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${BASE}/photo.css">
 </head>
 <body>
-<header class="ph-top"><div class="wrap">
-  <a class="brand" href="${BASE}">Ghassan Hani <span>Photography</span></a>
-  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="ph-nav">Menu</button>
-  <nav class="ph-nav" id="ph-nav" aria-label="Photography">${nav}<a class="cta" href="${BASE}/contact"${current === 'contact' ? ' aria-current="page"' : ''}>Contact</a></nav>
-</div></header>
+${intro || ''}<header class="ph-top pad${slug ? ' solid' : ' over'}">
+  <a class="brand" href="${BASE}">Ghassan Hani<sup>PHOTO</sup></a>
+  <button type="button" class="menu-btn label" aria-expanded="false" aria-controls="ph-nav">Menu</button>
+  <nav class="ph-nav label" id="ph-nav" aria-label="Photography">${nav}<a class="cta" href="${BASE}/contact"${current === 'contact' ? ' aria-current="page"' : ''}>Contact</a></nav>
+</header>
 <main>
 ${body}
 </main>
-<footer class="ph-foot"><div class="wrap">
-  <span>© 2026 Ghassan Hani · Barcelona · Europe &amp; the Gulf</span>
-  <nav aria-label="More"><!--email_off--><a href="mailto:${EMAIL}">${EMAIL}</a><!--/email_off--><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a><a href="${PEXELS}" target="_blank" rel="noopener">Also on Pexels</a><a href="/">Product design</a></nav>
-</div></footer>
+<footer class="ph-foot">
+  <div class="cols label"><span>© 2026 · Barcelona · Europe &amp; the Gulf</span>
+  <nav aria-label="More"><!--email_off--><a href="mailto:${EMAIL}">${EMAIL}</a><!--/email_off--><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a><a href="${PEXELS}" target="_blank" rel="noopener">Also on Pexels</a><a href="/">Product design</a></nav></div>
+  <p class="mark" aria-hidden="true">Ghassan Hani</p>
+</footer>
 <script src="${BASE}/photo.js" defer></script>
 </body>
 </html>
 `;
 }
 
+function head({ top, title, n, line, intro }) {
+  return `<header class="head pad"><div class="top label"><span>${top[0]}</span><span>${top[1]}</span></div><h1 class="big">${title}</h1>
+<div class="row"><span class="idx">${n}</span><p>${intro}</p></div></header>`;
+}
 function write(rel, html) { const f = path.join(site, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); console.log('wrote', rel); }
 
 // Share images: 1200×630 crops of a lead photo for each page.
@@ -119,73 +124,114 @@ const reel = data.videos.find((v) => v.featured) || data.videos[0];
 
 // Landing
 {
-  let sel = ready.filter((p) => p.selected && !p.hidden).sort((a, b) => a.selected - b.selected);
+  let sel = ready.filter((p) => p.selected && !p.hidden && p.category !== 'aerial').sort((a, b) => a.selected - b.selected);
   // Until every pick is built: keep at least 2 per category and 9 in total, from what is ready.
-  for (const c of ['destinations', 'aerial', 'urban']) {
+  for (const c of ['destinations', 'urban']) {
     for (const p of inCat(c)) { if (sel.filter((s) => s.category === c).length >= 2) break; if (!sel.includes(p)) sel.push(p); }
   }
-  for (const p of visible.filter((p) => p.category !== 'about')) { if (sel.length >= 9) break; if (!sel.includes(p)) sel.push(p); }
+  for (const p of visible.filter((p) => p.category !== 'about' && p.category !== 'aerial')) { if (sel.length >= 9) break; if (!sel.includes(p)) sel.push(p); }
   sel = sel.slice(0, 9);
   const heroSizes = '100vw';
   const preload = hero ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${[640, 1280, 2560].map((s) => `${BASE}/assets/img/${hero.id}-${s}.avif ${s}w`).join(', ')}" imagesizes="${heroSizes}" fetchpriority="high">\n` : '';
   const catCover = { destinations: firstOf('destinations'), aerial: firstOf('aerial'), urban: firstOf('urban'), film: byId('aer-green-valley') || firstOf('aerial') };
   const counts = { destinations: inCat('destinations').length, aerial: inCat('aerial').length, urban: inCat('urban').length, film: data.videos.length };
-  const vivoShots = vivo.slice(0, 3);
+  const vivoShots = vivo.length ? vivo : ['urb-glass-tower', 'urb-novotel', 'urb-geometric', 'urb-tower-sky'].map(byId).filter(Boolean);
+  // Mosaic: every visible photo, dealt into three columns; each column is doubled so it loops.
+  const pool = ready.filter((p) => p.category !== 'about' && p.category !== 'aerial');
+  const cols = [[], [], []]; pool.forEach((p, n) => cols[n % 3].push(p));
+  const mosaicImg = (p, eager) => picture(p, { sizes: '(max-width: 900px) 33vw, 18vw', eager, load: 'eager' });
+  const mosaic = cols.map((c, ci) => `<div class="col">${c.map((p, n) => mosaicImg(p, n < 2)).join('')}${c.map((p) => mosaicImg(p, false)).join('')}${c.map((p) => mosaicImg(p, false)).join('')}</div>`).join('');
+  const peek = (c) => catCover[c] && catCover[c].category !== 'aerial' ? `<span class="peek">${picture(catCover[c], { sizes: '260px' })}</span>` : '';
   const body = `
-<section class="hero">${hero ? picture(hero, { sizes: heroSizes, eager: true }) : ''}
-  <div class="wrap"><h1 class="rise">Commercial &amp; destination photographer and filmmaker — Barcelona, working across Europe &amp; the Gulf.</h1>${hero ? `<span class="credit">${esc(hero.title)} · ${esc(hero.location)}</span>` : ''}</div>
+<section class="hero">
+  <div class="hero-left">
+    <div><h1>Ghassan<em>Hani</em></h1><p class="tag">Commercial &amp; destination photographer and filmmaker — Barcelona, working across Europe &amp; the Gulf.</p></div>
+    <div class="hero-meta label"><span>Photography &amp; film</span><span>Barcelona</span><a href="${BASE}/contact" style="text-decoration:none">Enquire →</a></div>
+  </div>
+  <div class="mosaic" aria-label="Selected photographs">${mosaic}</div>
 </section>
-<div class="wrap">
-  <section class="section"><div class="section-head"><h2>Selected work</h2><a href="${BASE}/destinations">See all →</a></div>${gallery(sel)}</section>
-  <section class="section"><div class="section-head"><h2>Categories</h2></div><div class="cats">${CATS.map((c) => `<a class="cat" href="${BASE}/${c.id}">${catCover[c.id] ? picture(catCover[c.id], { sizes: '(max-width: 860px) 50vw, 25vw' }) : ''}<span><b>${c.name}</b><small>${c.tag} · ${counts[c.id]} ${c.id === 'film' ? 'films' : 'photos'}</small></span></a>`).join('')}</div></section>
-  <section class="section"><div class="section-head"><h2>Featured project</h2></div>
-    <a class="feature" href="${BASE}/projects/vivo-500px">
-      <div class="shots">${vivoShots.length ? vivoShots.map((p) => picture(p, { sizes: '20vw' })).join('') : ['urb-glass-tower', 'urb-novotel', 'urb-geometric'].map(byId).filter(Boolean).map((p) => picture(p, { sizes: '20vw' })).join('')}</div>
-      <div><p class="eyebrow">Case study · 20-day field test</p><h3>vivo × 500px</h3><p>Barcelona street, architecture and landmarks, shot on the vivo X500 Pro Max and published on 500px and Instagram.</p><span class="more">Read the case study →</span></div>
-    </a></section>
-  <section class="section reel">${video(reel, { id: 'reel' })}
-    <div><p class="eyebrow">Drone reel · ${reel.duration} s</p><h2 style="font-size:30px;font-weight:600;margin:8px 0 12px">${esc(reel.title)}</h2><p class="prose" style="margin:0">Licensed drone work from the Alps, the Dolomites and Venice, cut vertical for social.</p>${exists(reel.src) ? '<button type="button" class="sound" data-sound="reel">Play with sound</button>' : ''}<p style="margin-top:16px"><a href="${BASE}/film">All films →</a></p></div>
-  </section>
-  <section class="section"><div class="section-head"><h2>Services</h2></div><div class="services">${SERVICES.map(([t, d]) => `<div class="service"><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
-  <section class="section"><div class="band"><div><h2>Planning a shoot or a campaign?</h2><p>Tell me the place, the dates and what the images are for.</p></div><div class="btns"><a class="btn light" href="${BASE}/contact">Start an enquiry</a><a class="btn ghost" href="${PDF}" download>Download capability statement (PDF)</a></div></div></section>
-</div>`;
-  write('index.html', layout({ slug: '', title: 'Ghassan Hani — Commercial & destination photographer and filmmaker', desc: 'Commercial and destination photographer and filmmaker in Barcelona, working across Europe and the Gulf. Destination, aerial, urban and short-form video.', og: await og('home', hero), body, preload }));
+
+<section class="sec pad" aria-labelledby="work-h">
+  <ol class="index">${CATS.map((c, n) => `<li><a href="${BASE}/${c.id}"><span class="n idx">/0${n + 1}</span><span class="t big">${c.name}</span><span class="c label">${c.tag} · ${counts[c.id]} ${c.id === 'film' ? 'films' : 'photos'}</span>${peek(c.id)}</a></li>`).join('')}</ol>
+  <h2 id="work-h" class="label" style="color:var(--muted);margin:18px 0 0">Index of work</h2>
+</section>
+
+<section class="pad" aria-label="Featured project">
+  <a class="spread rv" href="${BASE}/projects/vivo-500px">
+    <div class="a">
+      <div class="label" style="display:flex;justify-content:space-between;color:var(--muted)"><span>Featured project</span><span>Case study</span></div>
+      <h2 class="big">vivo × 500px</h2>
+      <div class="ph">${vivoShots[0] ? picture(vivoShots[0], { sizes: '(max-width: 900px) 100vw, 60vw' }) : ''}</div>
+      <div class="foot"><span class="big idx">/20 days</span><span class="pill label">Read the case study →</span></div>
+    </div>
+    <div class="b">${vivoShots[1] ? picture(vivoShots[1], { sizes: '(max-width: 900px) 100vw, 40vw' }) : ''}<span class="over big">Barcelona / street</span></div>
+  </a>
+</section>
+
+<section class="sec pad" aria-labelledby="sel-h">
+  <div class="sec-head"><h2 id="sel-h" class="big">Selected</h2><span class="label">${sel.length} photographs</span></div>
+  ${gallery(sel)}
+</section>
+
+<section class="sec pad dark" aria-label="Drone reel">
+  <div class="reel">
+    <div><p class="label" style="color:var(--faint)">Drone reel · ${reel.duration} s</p><h2 class="big" style="margin-top:14px">Aerial</h2></div>
+    ${video(reel, { id: 'reel' })}
+    <div class="r"><h2 class="big">/Reel</h2><p class="serif" style="font-size:24px;line-height:1.25;margin:16px 0 0">${esc(reel.title)}</p>${exists(reel.src) ? '<button type="button" class="sound label" data-sound="reel">Play with sound</button>' : ''}<p class="label" style="margin-top:18px"><a href="${BASE}/film" style="color:var(--paper)">All films →</a></p></div>
+  </div>
+</section>
+
+<section class="sec pad" aria-labelledby="svc-h">
+  <div class="sec-head"><h2 id="svc-h" class="big">Services</h2><span class="label">For tourism boards, brands &amp; agencies</span></div>
+  <ol class="services">${SERVICES.map(([t, d], n) => `<li class="rv"><span class="n idx">/0${n + 1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
+</section>
+
+<section class="sec pad cta-big" aria-label="Enquire">
+  <p class="label" style="color:var(--muted)">Planning a shoot or a campaign?</p>
+  <h2 class="big rv">Let's <em>work</em></h2>
+  <div class="btns"><a class="btn fill label" href="${BASE}/contact">Start an enquiry</a><a class="btn label" href="${PDF}" download>Capability statement (PDF)</a></div>
+</section>`;
+  const intro = `<div class="intro" aria-hidden="true">${[0, 1, 2].map(() => `<div class="row"><div class="track">${'<span>Ghassan Hani</span>'.repeat(8)}</div></div>`).join('')}</div>
+<script>try{if(sessionStorage.getItem('ph-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen');else sessionStorage.setItem('ph-intro','1')}catch(e){}</script>`;
+  write('index.html', layout({ slug: '', title: 'Ghassan Hani — Commercial & destination photographer and filmmaker', desc: 'Commercial and destination photographer and filmmaker in Barcelona, working across Europe and the Gulf. Destination, aerial, urban and short-form video.', og: await og('home', hero), body, preload, intro }));
 }
 
 // Category pages
 for (const c of CATS.filter((c) => c.id !== 'film')) {
   const list = inCat(c.id);
-  const body = `<div class="wrap"><header class="page-head"><p class="eyebrow">${c.tag}</p><h1>${c.title}</h1><p>${c.intro}</p></header>
-${list.length ? gallery(list, { eagerFirst: true }) : '<p class="note">Photos are being added.</p>'}
-<section class="section"><div class="band"><div><h2>Need ${c.id === 'aerial' ? 'aerial work' : c.id === 'urban' ? 'city and architecture images' : 'destination content'}?</h2><p>Available across Europe and the Gulf.</p></div><div class="btns"><a class="btn light" href="${BASE}/contact">Start an enquiry</a></div></div></section></div>`;
+  const n = CATS.indexOf(c) + 1;
+  const body = `${head({ top: [c.tag, `${list.length} photographs`], title: c.name, n: `/0${n}`, intro: c.intro })}
+<section class="pad" style="padding-top:6px">${list.length ? gallery(list, { eagerFirst: true }) : '<p class="note">Photos are being added.</p>'}</section>
+<section class="sec pad cta-big"><p class="label" style="color:var(--muted)">${c.id === 'aerial' ? 'Need aerial work?' : c.id === 'urban' ? 'Need city and architecture images?' : 'Need destination content?'}</p><h2 class="big rv">Let's <em>work</em></h2><div class="btns"><a class="btn fill label" href="${BASE}/contact">Start an enquiry</a></div></section>`;
   write(`${c.id}/index.html`, layout({ slug: c.id, current: c.id, title: `${c.title} — Ghassan Hani Photography`, desc: c.intro, og: await og(c.id, list[0]), body }));
 }
 
 // Film
 {
-  const body = `<div class="wrap"><header class="page-head"><p class="eyebrow">Edited drone films</p><h1>Motion</h1><p>${CATS[3].intro}</p></header>
-<div class="films">${data.videos.map((v) => `<figure>${video(v)}<figcaption><b>${esc(v.title)}</b><span>${esc(v.location)} · ${v.duration} s · vertical</span></figcaption>${exists(v.src) ? `<button type="button" class="sound" data-sound="${v.id}">Play with sound</button>` : ''}</figure>`).join('')}</div>
-<section class="section"><div class="band"><div><h2>Short-form video for your channels</h2><p>Vertical edits for Reels, TikTok and Shorts.</p></div><div class="btns"><a class="btn light" href="${BASE}/contact">Start an enquiry</a></div></div></section></div>`;
+  const body = `${head({ top: ['Edited drone films', `${data.videos.length} films · vertical`], title: 'Film', n: '/04', intro: CATS[3].intro })}
+<div class="films pad">${data.videos.map((v) => `<figure class="rv">${video(v)}<figcaption><b>${esc(v.title)}</b><span class="label">${esc(v.location)} · ${v.duration} s</span></figcaption>${exists(v.src) ? `<button type="button" class="sound label" data-sound="${v.id}">Play with sound</button>` : ''}</figure>`).join('')}</div>
+<section class="sec pad cta-big"><p class="label" style="color:var(--muted)">Short-form video for your channels</p><h2 class="big rv">Let's <em>work</em></h2><div class="btns"><a class="btn fill label" href="${BASE}/contact">Start an enquiry</a></div></section>`;
   write('film/index.html', layout({ slug: 'film', current: 'film', title: 'Motion — Ghassan Hani Photography', desc: 'Edited drone films from Switzerland, the Dolomites, Venice and Montserrat, cut vertical for social.', og: await og('film', byId('aer-green-valley') || firstOf('aerial')), body }));
 }
 
 // vivo × 500px
 {
-  const body = `<div class="wrap"><header class="page-head"><p class="eyebrow">Case study · vivo × 500px</p><h1>20 days in Barcelona with the vivo X500 Pro Max</h1><p>A field test of the vivo X500 Pro Max for 500px, covering Barcelona street, architecture and landmarks.</p></header>
-<div class="facts" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))">
-  <div><h3>Brief</h3><p style="margin:0;font-size:15px;line-height:24px">Put the phone through 20 days of real work in Barcelona and publish the results on 500px and Instagram.</p></div>
-  <div><h3>Approach</h3><p style="margin:0;font-size:15px;line-height:24px">Plan around light rather than a shot list: clear mornings for facades and landmarks, afternoons for street life and murals, sunset and blue hour from the Bunkers and Barceloneta.</p></div>
-</div>
-<section class="section">${vivo.length ? gallery(vivo, { eagerFirst: true }) : '<p class="note">The series is being added.</p>'}</section></div>`;
+  const body = `${head({ top: ['Case study', 'Barcelona · 20 days'], title: 'vivo × 500px', n: '/20 days', intro: 'A field test of the vivo X500 Pro Max for 500px, covering Barcelona street, architecture and landmarks.' })}
+<div class="pad"><div class="facts" style="margin-top:0;border-top:0">
+  <div><h3>Brief</h3><p>Put the phone through 20 days of real work in Barcelona and publish the results on 500px and Instagram.</p></div>
+  <div><h3>Approach</h3><p>Plan around light rather than a shot list: clear mornings for facades and landmarks, afternoons for street life and murals, sunset and blue hour from the Bunkers and Barceloneta.</p></div>
+</div></div>
+<section class="pad" style="padding-top:6px">${vivo.length ? gallery(vivo, { eagerFirst: true }) : '<p class="note">The series is being added.</p>'}</section>`;
   write('projects/vivo-500px/index.html', layout({ slug: 'projects/vivo-500px', title: 'vivo × 500px case study — Ghassan Hani Photography', desc: 'A 20-day field test of the vivo X500 Pro Max for 500px: Barcelona street, architecture and landmarks.', og: await og('vivo-500px', vivo[0] || firstOf('urban')), body }));
 }
 
 // About
 {
-  const head = byId('about-headshot');
-  const body = `<div class="wrap"><header class="page-head"><p class="eyebrow">About</p><h1>Ghassan Hani</h1></header>
-<div class="split">
-  ${head ? picture(head, { sizes: '(max-width: 860px) 100vw, 40vw', eager: true, cls: '' }).replace('<img ', '<img class="headshot" ') : `<img class="headshot" src="/assets/portrait.jpg" alt="Ghassan Hani" width="252" height="256">`}
+  const shot = byId('about-headshot');
+  const headEl = head;
+  const body = `${headEl({ top: ['About', 'Barcelona · Europe & the Gulf'], title: 'About', n: '/Ghassan Hani', intro: 'Photographer and filmmaker for tourism boards, brands and agencies.' })}
+<div class="split pad">
+  ${shot ? picture(shot, { sizes: '(max-width: 860px) 100vw, 40vw', eager: true, cls: '' }).replace('<img ', '<img class="headshot" ') : `<img class="headshot" src="/assets/portrait.jpg" alt="Ghassan Hani" width="252" height="256">`}
   <div>
     <div class="prose"><p>I'm a photographer and filmmaker based in Barcelona, working across Europe and the Gulf. I shoot destination and tourism content, licensed aerial work, brand and campaign photography, and short-form video for social.</p>
     <p>I'm also a senior product designer, which shapes how I work: a clear brief, an organised shoot and delivery that's ready to use on every channel.</p></div>
@@ -195,16 +241,16 @@ ${list.length ? gallery(list, { eagerFirst: true }) : '<p class="note">Photos ar
       <div><h3>Gear</h3><ul><li>Sony A7R IV</li><li>DJI Mini 4 Pro</li><li>DJI Osmo Nano</li></ul></div>
       <div><h3>Selected projects</h3><ul><li><a href="${BASE}/projects/vivo-500px">vivo × 500px field test</a></li></ul></div>
     </div>
-    <div class="btns" style="margin-top:24px"><a class="btn dark" href="${PDF}" download>Download capability statement (PDF)</a><a class="btn outline" href="${PEXELS}" target="_blank" rel="noopener">Also on Pexels</a></div>
+    <div class="btns" style="margin-top:28px"><a class="btn fill label" href="${PDF}" download>Capability statement (PDF)</a><a class="btn label" href="${PEXELS}" target="_blank" rel="noopener">Also on Pexels</a></div>
   </div>
-</div></div>`;
+</div>`;
   write('about/index.html', layout({ slug: 'about', current: 'about', title: 'About — Ghassan Hani Photography', desc: 'Photographer and filmmaker in Barcelona, working across Europe and the Gulf. Services, coverage, gear and capability statement.', og: await og('about', hero), body }));
 }
 
 // Contact
 {
-  const body = `<div class="wrap"><header class="page-head"><p class="eyebrow">Contact</p><h1>Start an enquiry</h1><p>Tell me about the project and I'll reply within two working days.</p></header>
-<div class="split contact-split">
+  const body = `${head({ top: ['Contact', 'Reply within two working days'], title: 'Enquire', n: '/Start here', intro: 'Tell me about the project: the place, the dates and what the images or films are for.' })}
+<div class="split contact-split pad">
   <form class="enquiry" id="enquiry">
     <label>Name<input name="name" autocomplete="name" required></label>
     <label>Company<input name="company" autocomplete="organization"></label>
@@ -213,16 +259,16 @@ ${list.length ? gallery(list, { eagerFirst: true }) : '<p class="note">Photos ar
     <label>Location<input name="location" placeholder="City, country"></label>
     <label>Budget range<select name="budget"><option value="">Choose one</option><option>Under €2,000</option><option>€2,000–5,000</option><option>€5,000–10,000</option><option>€10,000+</option><option>Not sure yet</option></select></label>
     <label class="full">Message<textarea name="message" required placeholder="What the images or films are for, where they'll be used, and anything else I should know."></textarea></label>
-    <div class="full btns"><button class="btn dark" type="submit">Send by email</button><button class="btn outline" type="button" id="send-wa">Send on WhatsApp</button></div>
+    <div class="full btns"><button class="btn fill label" type="submit">Send by email</button><button class="btn label" type="button" id="send-wa">Send on WhatsApp</button></div>
   </form>
   <aside class="direct">
-    <b>Or write directly</b>
+    <span class="label">Or write directly</span>
     <span>Email: <!--email_off--><a href="mailto:${EMAIL}">${EMAIL}</a><!--/email_off--></span>
     <span>WhatsApp: <a href="${WA}" target="_blank" rel="noopener">+34 617 309 488</a></span>
     <span>Based in Barcelona · Europe &amp; the Gulf</span>
     <a href="${PDF}" download>Download capability statement (PDF)</a>
   </aside>
-</div></div>
+</div>
 <script>
 (function () {
   var f = document.getElementById('enquiry');
