@@ -154,92 +154,6 @@
    "todo": "confirm location"
   },
   {
-   "id": "aer-lake-panorama",
-   "category": "aerial",
-   "title": "Alpine lake panorama",
-   "location": "Switzerland",
-   "order": 17,
-   "w": 2560,
-   "h": 1440,
-   "selected": 1,
-   "hero": true
-  },
-  {
-   "id": "aer-lake-mountain",
-   "category": "aerial",
-   "title": "Lake and snowy peak",
-   "location": "Switzerland",
-   "order": 18,
-   "w": 2560,
-   "h": 1440
-  },
-  {
-   "id": "aer-shoreline",
-   "category": "aerial",
-   "title": "Turquoise shoreline, top-down",
-   "location": "Switzerland",
-   "order": 19,
-   "w": 2560,
-   "h": 1440,
-   "selected": 4
-  },
-  {
-   "id": "aer-snow-valley",
-   "category": "aerial",
-   "title": "Snowy valley",
-   "location": "Switzerland",
-   "order": 20,
-   "w": 2560,
-   "h": 1440
-  },
-  {
-   "id": "aer-snow-roofs",
-   "category": "aerial",
-   "title": "Snowy rooftops, top-down",
-   "location": "Switzerland",
-   "order": 21,
-   "w": 2560,
-   "h": 1440
-  },
-  {
-   "id": "aer-green-valley",
-   "category": "aerial",
-   "title": "Green valley from above",
-   "location": "Lazio, Italy",
-   "order": 22,
-   "w": 2560,
-   "h": 1707,
-   "selected": 6
-  },
-  {
-   "id": "aer-nemi",
-   "category": "aerial",
-   "title": "Lake Nemi",
-   "location": "Lazio, Italy",
-   "order": 23,
-   "w": 2560,
-   "h": 1707
-  },
-  {
-   "id": "aer-nemi-panorama",
-   "category": "aerial",
-   "title": "Lake Nemi panorama",
-   "location": "Lazio, Italy",
-   "order": 24,
-   "w": 2560,
-   "h": 1707
-  },
-  {
-   "id": "aer-gulls",
-   "category": "aerial",
-   "title": "Gulls over the rocks, top-down",
-   "location": "Coastline",
-   "order": 25,
-   "w": 2560,
-   "h": 1707,
-   "todo": "confirm location"
-  },
-  {
    "id": "urb-barceloneta-dusk",
    "category": "urban",
    "title": "Barceloneta and the W at dusk",
@@ -512,27 +426,56 @@
  ],
  "videos": [
   {
-   "id": "drone-montage",
-   "title": "Switzerland, Dolomites and Venice from above",
-   "location": "Switzerland · Italy",
-   "src": "assets/video/drone-montage-1080.mp4",
-   "poster": "assets/video/drone-montage-poster.jpg",
-   "w": 1080,
-   "h": 1920,
-   "duration": 60,
-   "featured": true,
-   "source": "Drone/Drone_Montage_9x16_noMusic.mp4"
-  },
-  {
    "id": "montserrat",
    "title": "Montserrat",
    "location": "Catalonia, Spain",
-   "src": "assets/video/montserrat-1080.mp4",
+   "src": "assets/video/montserrat.mp4",
    "poster": "assets/video/montserrat-poster.jpg",
-   "w": 1080,
-   "h": 1920,
-   "duration": 32,
-   "source": "Drone montserra/Montserrat_graded_v2.mp4"
+   "w": 1920,
+   "h": 640,
+   "duration": 40,
+   "featured": true
+  },
+  {
+   "id": "iseltwald",
+   "title": "Iseltwald",
+   "location": "Lake Brienz, Switzerland",
+   "src": "assets/video/iseltwald.mp4",
+   "poster": "assets/video/iseltwald-poster.jpg",
+   "w": 1920,
+   "h": 1080,
+   "duration": 40
+  },
+  {
+   "id": "braies",
+   "title": "Lago di Braies",
+   "location": "Dolomites, Italy",
+   "src": "assets/video/braies.mp4",
+   "poster": "assets/video/braies-poster.jpg",
+   "w": 1920,
+   "h": 1080,
+   "duration": 11
+  },
+  {
+   "id": "alpine-valley",
+   "title": "Alpine valley",
+   "location": "Alps",
+   "src": "assets/video/alpine-valley.mp4",
+   "poster": "assets/video/alpine-valley-poster.jpg",
+   "w": 1920,
+   "h": 1080,
+   "duration": 10,
+   "todo": "confirm location"
+  },
+  {
+   "id": "dolomites-lake",
+   "title": "Lake under the peaks",
+   "location": "Dolomites, Italy",
+   "src": "assets/video/dolomites-lake.mp4",
+   "poster": "assets/video/dolomites-lake-poster.jpg",
+   "w": 1920,
+   "h": 1080,
+   "duration": 44
   }
  ]
 }

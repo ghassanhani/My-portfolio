@@ -27,16 +27,13 @@ const exists = (rel) => fs.existsSync(path.join(site, rel));
 const CATS = [
   { id: 'destinations', name: 'Destinations', tag: 'Travel & landscape', title: 'Destination & Tourism',
     intro: 'Places that make people want to go: landscapes, landmarks and the people who live there, for tourism boards, hotels and travel brands. Recent work across Switzerland, Italy, Egypt and Germany.' },
-  { id: 'aerial', name: 'Aerial', tag: 'Drone stills & clips', title: 'Aerial',
-    intro: 'Licensed drone stills and clips that show scale and context: lakes, coastlines, valleys and towns, from the Swiss Alps to Lazio. Delivered graded and ready for web, print and social.' },
   { id: 'urban', name: 'Urban', tag: 'Street & architecture', title: 'Urban, Street & Architecture',
     intro: 'Barcelona\'s streets, architecture and landmarks: murals, facades, crowds at sunset and quiet corners of the Gothic Quarter. Much of this set was shot on the vivo X500 Pro Max during a field test for 500px.' },
-  { id: 'film', name: 'Film', tag: 'Edited drone films', title: 'Motion',
-    intro: 'Edited drone films, cut vertical for social and graded for colour. Both play muted here; turn the sound on from the player.' },
 ];
+const HAS_FILM = data.videos.length > 0;
+const FILM = { id: 'film', name: 'Film', tag: 'Short films', intro: 'Short films from Montserrat, Lake Brienz and the Dolomites. They play muted here; turn the sound on from each film.' };
 const SERVICES = [
   ['Destination & tourism content', 'Landscapes, landmarks and local life for tourism boards, hotels and travel brands.'],
-  ['Aerial (licensed drone)', 'Drone stills and clips that show scale and context, delivered graded.'],
   ['Brand & campaign photography', 'Campaign and brand imagery planned around your brief and channels.'],
   ['Short-form video for social', 'Vertical edits for Reels, TikTok and Shorts, cut and graded for each channel.'],
 ];
@@ -54,7 +51,7 @@ function gallery(list, opts = {}) {
 
 function layout({ slug, title, desc, og, body, current, preload, intro }) {
   const url = `${ORIGIN}${BASE}${slug ? '/' + slug : ''}`;
-  const nav = [['destinations', 'Destinations'], ['aerial', 'Aerial'], ['urban', 'Urban'], ['film', 'Film'], ['about', 'About']]
+  const nav = [['destinations', 'Destinations'], ['urban', 'Urban'], ...(HAS_FILM ? [['film', 'Film']] : []), ['projects/vivo-500px', 'vivo × 500px'], ['about', 'About']]
     .map(([s, n]) => `<a href="${BASE}/${s}"${current === s ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -113,14 +110,16 @@ async function og(name, p) {
   return BASE + out;
 }
 
+// Films play in a plain frame at their own shape; muted autoplay loop, sound on request.
 const video = (v, { id, autoplay = true } = {}) => exists(v.src)
-  ? `<div class="phone"><video id="${id || v.id}" src="${BASE}/${v.src}"${exists(v.poster) ? ` poster="${BASE}/${v.poster}"` : ''} muted playsinline loop preload="metadata"${autoplay ? ' autoplay' : ''} width="${v.w}" height="${v.h}" aria-label="${esc(v.title)}"></video></div>`
-  : `<div class="phone"><div class="poster">${esc(v.title)}<br>Film coming soon</div></div>`;
+  ? `<div class="frame" style="aspect-ratio:${v.w} / ${v.h}"><video id="${id || v.id}" src="${BASE}/${v.src}"${exists(v.poster) ? ` poster="${BASE}/${v.poster}"` : ''} muted playsinline loop preload="metadata"${autoplay ? ' autoplay' : ''} width="${v.w}" height="${v.h}" aria-label="${esc(v.title)}"></video></div>`
+  : `<div class="frame" style="aspect-ratio:16 / 9"><div class="poster">${esc(v.title)}<br>Film coming soon</div></div>`;
 
 const hero = ready.find((p) => p.hero && !p.hidden && p.category !== 'aerial') || byId('urb-barceloneta-dusk') || byId('dst-paraglider');
 const firstOf = (c) => inCat(c)[0];
 const vivo = visible.filter((p) => (p.projects || []).includes('vivo-500px')).concat(ready.filter((p) => p.hidden && (p.projects || []).includes('vivo-500px'))).slice(0, 10);
 const reel = data.videos.find((v) => v.featured) || data.videos[0];
+const poster = (v) => exists(v.poster) ? `<img src="${BASE}/${v.poster}" alt="${esc(v.title)}" loading="lazy" width="${v.w}" height="${v.h}">` : '';
 
 // Landing
 {
@@ -133,15 +132,15 @@ const reel = data.videos.find((v) => v.featured) || data.videos[0];
   sel = sel.slice(0, 9);
   const heroSizes = '100vw';
   const preload = hero ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${[640, 1280, 2560].map((s) => `${BASE}/assets/img/${hero.id}-${s}.avif ${s}w`).join(', ')}" imagesizes="${heroSizes}" fetchpriority="high">\n` : '';
-  const catCover = { destinations: firstOf('destinations'), aerial: firstOf('aerial'), urban: firstOf('urban'), film: byId('aer-green-valley') || firstOf('aerial') };
-  const counts = { destinations: inCat('destinations').length, aerial: inCat('aerial').length, urban: inCat('urban').length, film: data.videos.length };
+  const catCover = { destinations: firstOf('destinations'), urban: firstOf('urban') };
+  const counts = { destinations: inCat('destinations').length, urban: inCat('urban').length };
   const vivoShots = vivo.length ? vivo : ['urb-glass-tower', 'urb-novotel', 'urb-geometric', 'urb-tower-sky'].map(byId).filter(Boolean);
   // Mosaic: every visible photo, dealt into three columns; each column is doubled so it loops.
   const pool = ready.filter((p) => p.category !== 'about' && p.category !== 'aerial');
   const cols = [[], [], []]; pool.forEach((p, n) => cols[n % 3].push(p));
   const mosaicImg = (p, eager) => picture(p, { sizes: '(max-width: 900px) 33vw, 18vw', eager, load: 'eager' });
   const mosaic = cols.map((c, ci) => `<div class="col">${c.map((p, n) => mosaicImg(p, n < 2)).join('')}${c.map((p) => mosaicImg(p, false)).join('')}${c.map((p) => mosaicImg(p, false)).join('')}</div>`).join('');
-  const peek = (c) => catCover[c] && catCover[c].category !== 'aerial' ? `<span class="peek">${picture(catCover[c], { sizes: '260px' })}</span>` : '';
+  const peek = (c) => c === 'film' ? (reel && poster(reel) ? `<span class="peek">${poster(reel)}</span>` : '') : catCover[c] ? `<span class="peek">${picture(catCover[c], { sizes: '260px' })}</span>` : '';
   const body = `
 <section class="hero">
   <div class="hero-left">
@@ -152,7 +151,7 @@ const reel = data.videos.find((v) => v.featured) || data.videos[0];
 </section>
 
 <section class="sec pad" aria-labelledby="work-h">
-  <ol class="index">${CATS.map((c, n) => `<li><a href="${BASE}/${c.id}"><span class="n idx">/0${n + 1}</span><span class="t big">${c.name}</span><span class="c label">${c.tag} · ${counts[c.id]} ${c.id === 'film' ? 'films' : 'photos'}</span>${peek(c.id)}</a></li>`).join('')}</ol>
+  <ol class="index">${[...CATS, ...(HAS_FILM ? [FILM] : [])].map((c, n) => `<li><a href="${BASE}/${c.id}"><span class="n idx">/0${n + 1}</span><span class="t big">${c.name}</span><span class="c label">${c.tag} · ${c.id === 'film' ? `${data.videos.length} films` : `${counts[c.id]} photos`}</span>${peek(c.id)}</a></li>`).join('')}</ol>
   <h2 id="work-h" class="label" style="color:var(--muted);margin:18px 0 0">Index of work</h2>
 </section>
 
@@ -173,14 +172,11 @@ const reel = data.videos.find((v) => v.featured) || data.videos[0];
   ${gallery(sel)}
 </section>
 
-<section class="sec pad dark" aria-label="Drone reel">
-  <div class="reel">
-    <div><p class="label" style="color:var(--faint)">Drone reel · ${reel.duration} s</p><h2 class="big" style="margin-top:14px">Aerial</h2></div>
-    ${video(reel, { id: 'reel' })}
-    <div class="r"><h2 class="big">/Reel</h2><p class="serif" style="font-size:24px;line-height:1.25;margin:16px 0 0">${esc(reel.title)}</p>${exists(reel.src) ? '<button type="button" class="sound label" data-sound="reel">Play with sound</button>' : ''}<p class="label" style="margin-top:18px"><a href="${BASE}/film" style="color:var(--paper)">All films →</a></p></div>
-  </div>
-</section>
-
+${HAS_FILM ? `<section class="sec pad dark" aria-label="Film">
+  <div class="sec-head" style="border-color:rgb(255 255 255 / 14%)"><h2 class="big">Film</h2><span class="label" style="color:var(--faint)">${data.videos.length} short films</span></div>
+  ${video(reel, { id: 'reel' })}
+  <div class="reel-meta"><span><b class="serif">${esc(reel.title)}</b> <span class="label" style="color:var(--faint)">${esc(reel.location)}</span></span><span class="btns">${exists(reel.src) ? '<button type="button" class="sound label" data-sound="reel">Play with sound</button>' : ''}<a class="sound label" href="${BASE}/film" style="text-decoration:none">All films →</a></span></div>
+</section>` : ''}
 <section class="sec pad" aria-labelledby="svc-h">
   <div class="sec-head"><h2 id="svc-h" class="big">Services</h2><span class="label">For tourism boards, brands &amp; agencies</span></div>
   <ol class="services">${SERVICES.map(([t, d], n) => `<li class="rv"><span class="n idx">/0${n + 1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
@@ -197,21 +193,21 @@ const reel = data.videos.find((v) => v.featured) || data.videos[0];
 }
 
 // Category pages
-for (const c of CATS.filter((c) => c.id !== 'film')) {
+for (const c of CATS) {
   const list = inCat(c.id);
   const n = CATS.indexOf(c) + 1;
   const body = `${head({ top: [c.tag, `${list.length} photographs`], title: c.name, n: `/0${n}`, intro: c.intro })}
 <section class="pad" style="padding-top:6px">${list.length ? gallery(list, { eagerFirst: true }) : '<p class="note">Photos are being added.</p>'}</section>
-<section class="sec pad cta-big"><p class="label" style="color:var(--muted)">${c.id === 'aerial' ? 'Need aerial work?' : c.id === 'urban' ? 'Need city and architecture images?' : 'Need destination content?'}</p><h2 class="big rv">Let's <em>work</em></h2><div class="btns"><a class="btn fill label" href="${BASE}/contact">Start an enquiry</a></div></section>`;
+<section class="sec pad cta-big"><p class="label" style="color:var(--muted)">${c.id === 'urban' ? 'Need city and architecture images?' : 'Need destination content?'}</p><h2 class="big rv">Let's <em>work</em></h2><div class="btns"><a class="btn fill label" href="${BASE}/contact">Start an enquiry</a></div></section>`;
   write(`${c.id}/index.html`, layout({ slug: c.id, current: c.id, title: `${c.title} — Ghassan Hani Photography`, desc: c.intro, og: await og(c.id, list[0]), body }));
 }
 
-// Film
-{
-  const body = `${head({ top: ['Edited drone films', `${data.videos.length} films · vertical`], title: 'Film', n: '/04', intro: CATS[3].intro })}
-<div class="films pad">${data.videos.map((v) => `<figure class="rv">${video(v)}<figcaption><b>${esc(v.title)}</b><span class="label">${esc(v.location)} · ${v.duration} s</span></figcaption>${exists(v.src) ? `<button type="button" class="sound label" data-sound="${v.id}">Play with sound</button>` : ''}</figure>`).join('')}</div>
+// Film (only when there are videos)
+if (HAS_FILM) {
+  const body = `${head({ top: [FILM.tag, `${data.videos.length} films`], title: 'Film', n: `/0${CATS.length + 1}`, intro: FILM.intro })}
+<div class="films pad">${data.videos.map((v) => `<figure class="rv">${video(v)}<figcaption>${v.title ? `<b>${esc(v.title)}</b>` : ''}<span class="label">${[v.location, v.duration ? v.duration + ' s' : ''].filter(Boolean).map(esc).join(' · ')}</span></figcaption>${exists(v.src) ? `<button type="button" class="sound label" data-sound="${v.id}">Play with sound</button>` : ''}</figure>`).join('')}</div>
 <section class="sec pad cta-big"><p class="label" style="color:var(--muted)">Short-form video for your channels</p><h2 class="big rv">Let's <em>work</em></h2><div class="btns"><a class="btn fill label" href="${BASE}/contact">Start an enquiry</a></div></section>`;
-  write('film/index.html', layout({ slug: 'film', current: 'film', title: 'Motion — Ghassan Hani Photography', desc: 'Edited drone films from Switzerland, the Dolomites, Venice and Montserrat, cut vertical for social.', og: await og('film', byId('aer-green-valley') || firstOf('aerial')), body }));
+  write('film/index.html', layout({ slug: 'film', current: 'film', title: 'Film — Ghassan Hani', desc: FILM.intro, og: await og('home', hero), body }));
 }
 
 // vivo × 500px
@@ -233,12 +229,12 @@ for (const c of CATS.filter((c) => c.id !== 'film')) {
 <div class="split pad">
   ${shot ? picture(shot, { sizes: '(max-width: 860px) 100vw, 40vw', eager: true, cls: '' }).replace('<img ', '<img class="headshot" ') : `<img class="headshot" src="/assets/portrait.jpg" alt="Ghassan Hani" width="252" height="256">`}
   <div>
-    <div class="prose"><p>I'm a photographer and filmmaker based in Barcelona, working across Europe and the Gulf. I shoot destination and tourism content, licensed aerial work, brand and campaign photography, and short-form video for social.</p>
+    <div class="prose"><p>I'm a photographer and filmmaker based in Barcelona, working across Europe and the Gulf. I shoot destination and tourism content, brand and campaign photography, and short-form video for social.</p>
     <p>I'm also a senior product designer, which shapes how I work: a clear brief, an organised shoot and delivery that's ready to use on every channel.</p></div>
     <div class="facts">
       <div><h3>Services</h3><ul>${SERVICES.map(([t]) => `<li>${t}</li>`).join('')}</ul></div>
       <div><h3>Coverage</h3><ul><li>Based in Barcelona</li><li>Europe and the Gulf</li><li>Travel on request</li></ul></div>
-      <div><h3>Gear</h3><ul><li>Sony A7R IV</li><li>DJI Mini 4 Pro</li><li>DJI Osmo Nano</li></ul></div>
+      <div><h3>Gear</h3><ul><li>Sony A7R IV</li><li>DJI Osmo Nano</li></ul></div>
       <div><h3>Selected projects</h3><ul><li><a href="${BASE}/projects/vivo-500px">vivo × 500px field test</a></li></ul></div>
     </div>
     <div class="btns" style="margin-top:28px"><a class="btn fill label" href="${PDF}" download>Capability statement (PDF)</a><a class="btn label" href="${PEXELS}" target="_blank" rel="noopener">Also on Pexels</a></div>
@@ -254,7 +250,7 @@ for (const c of CATS.filter((c) => c.id !== 'film')) {
   <form class="enquiry" id="enquiry">
     <label>Name<input name="name" autocomplete="name" required></label>
     <label>Company<input name="company" autocomplete="organization"></label>
-    <label>Project type<select name="type" required><option value="">Choose one</option><option>Destination &amp; tourism content</option><option>Aerial (drone)</option><option>Brand &amp; campaign photography</option><option>Short-form video for social</option><option>Other</option></select></label>
+    <label>Project type<select name="type" required><option value="">Choose one</option><option>Destination &amp; tourism content</option><option>Brand &amp; campaign photography</option><option>Short-form video for social</option><option>Other</option></select></label>
     <label>Dates<input name="dates" placeholder="e.g. 10–14 March 2027"></label>
     <label>Location<input name="location" placeholder="City, country"></label>
     <label>Budget range<select name="budget"><option value="">Choose one</option><option>Under €2,000</option><option>€2,000–5,000</option><option>€5,000–10,000</option><option>€10,000+</option><option>Not sure yet</option></select></label>
@@ -287,5 +283,5 @@ for (const c of CATS.filter((c) => c.id !== 'film')) {
   });
 })();
 </script>`;
-  write('contact/index.html', layout({ slug: 'contact', current: 'contact', title: 'Contact — Ghassan Hani Photography', desc: 'Enquire about destination, aerial, brand and short-form video work. Barcelona, Europe and the Gulf.', og: await og('contact', hero), body }));
+  write('contact/index.html', layout({ slug: 'contact', current: 'contact', title: 'Contact — Ghassan Hani Photography', desc: 'Enquire about destination, brand and short-form video work. Barcelona, Europe and the Gulf.', og: await og('contact', hero), body }));
 }

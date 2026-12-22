@@ -37,10 +37,10 @@ ul { margin: 0; padding-left: 4.5mm; font-size: 10.5pt; line-height: 1.7; }
 <section class="p">
   <div class="me"><img src="${portrait}"><div><h1>Ghassan Hani</h1><p>Photographer and filmmaker · Barcelona · Europe &amp; the Gulf</p></div></div>
   <div class="hero" style="background-image:url('${img(shots[0])}')"></div>
-  <p class="lead">Commercial and destination photography and film for tourism boards, brands and agencies: landscapes and landmarks, licensed aerial work, brand campaigns and short-form video for social.</p>
+  <p class="lead">Commercial and destination photography and film for tourism boards, brands and agencies: landscapes and landmarks, brand campaigns and short-form video for social.</p>
   <div class="row">
-    <div class="box"><h2>Services</h2><ul><li>Destination &amp; tourism content</li><li>Aerial (licensed drone)</li><li>Brand &amp; campaign photography</li><li>Short-form video for social</li></ul></div>
-    <div class="box"><h2>Coverage &amp; gear</h2><ul><li>Based in Barcelona; Europe and the Gulf</li><li>Sony A7R IV</li><li>DJI Mini 4 Pro</li><li>DJI Osmo Nano</li></ul></div>
+    <div class="box"><h2>Services</h2><ul><li>Destination &amp; tourism content</li><li>Brand &amp; campaign photography</li><li>Short-form video for social</li></ul></div>
+    <div class="box"><h2>Coverage &amp; gear</h2><ul><li>Based in Barcelona; Europe and the Gulf</li><li>Sony A7R IV</li><li>DJI Osmo Nano</li></ul></div>
   </div>
   <div class="row">
     <div class="box"><h2>Recent locations</h2><p>Switzerland · Italy (Rome, Lazio, Dolomites, Venice) · Egypt · Germany · Barcelona and Catalonia</p></div>
