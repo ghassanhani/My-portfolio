@@ -40,7 +40,7 @@ ul { margin: 0; padding-left: 4.5mm; font-size: 10.5pt; line-height: 1.7; }
   <p class="lead">Commercial and destination photography and film for tourism boards, brands and agencies: landscapes and landmarks, brand campaigns and short-form video for social.</p>
   <div class="row">
     <div class="box"><h2>Services</h2><ul><li>Destination &amp; tourism content</li><li>Brand &amp; campaign photography</li><li>Short-form video for social</li></ul></div>
-    <div class="box"><h2>Coverage &amp; gear</h2><ul><li>Based in Barcelona; Europe and the Gulf</li><li>Sony A7R IV</li><li>DJI Osmo Nano</li></ul></div>
+    <div class="box"><h2>Coverage &amp; gear</h2><ul><li>Based in Barcelona; Europe and the Gulf</li><li>Works in English and Arabic</li><li>Sony A7R IV</li><li>DJI Osmo Nano</li></ul></div>
   </div>
   <div class="row">
     <div class="box"><h2>Recent locations</h2><p>Switzerland · Italy (Rome, Lazio, Dolomites, Venice) · Egypt · Germany · Barcelona and Catalonia</p></div>

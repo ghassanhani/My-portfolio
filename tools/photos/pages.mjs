@@ -236,6 +236,7 @@ if (HAS_FILM) {
     <div class="facts">
       <div><h3>Services</h3><ul>${SERVICES.map(([t]) => `<li>${t}</li>`).join('')}</ul></div>
       <div><h3>Coverage</h3><ul><li>Based in Barcelona</li><li>Europe and the Gulf</li><li>Travel on request</li></ul></div>
+      <div><h3>Languages</h3><ul><li>English</li><li>Arabic</li></ul></div>
       <div><h3>Gear</h3><ul><li>Sony A7R IV</li><li>DJI Osmo Nano</li></ul></div>
       <div><h3>Selected projects</h3><ul><li><a href="${BASE}/projects/vivo-500px">vivo × 500px field test</a></li></ul></div>
     </div>
