@@ -123,7 +123,7 @@ const poster = (v) => exists(v.poster) ? `<img src="${BASE}/${v.poster}" alt="${
 
 // Landing
 {
-  const spreadIds = ['urb-barceloneta-dusk', 'dst-rider-pyramid'];
+  const spreadIds = ['urb-barceloneta-dusk', 'dst-pyramids'];
   let sel = ready.filter((p) => p.selected && !p.hidden && p.category !== 'aerial' && !spreadIds.includes(p.id)).sort((a, b) => a.selected - b.selected);
   // Until every pick is built: keep at least 2 per category and 9 in total, from what is ready.
   for (const c of ['destinations', 'urban']) {
@@ -136,7 +136,7 @@ const poster = (v) => exists(v.poster) ? `<img src="${BASE}/${v.poster}" alt="${
   const catCover = { destinations: firstOf('destinations'), urban: firstOf('urban') };
   const counts = { destinations: inCat('destinations').length, urban: inCat('urban').length };
   // Two different scenes for the vivo spread: a wide landmark and a vertical street shot.
-  const vivoShots = [byId('urb-barceloneta-dusk') || vivo[0], byId('dst-rider-pyramid') || byId('urb-gothic-football')].filter(Boolean);
+  const vivoShots = [byId('urb-barceloneta-dusk') || vivo[0], byId('dst-pyramids') || byId('dst-rider-pyramid')].filter(Boolean);
   // Mosaic: every visible photo, dealt into three columns; each column is doubled so it loops.
   const pool = ready.filter((p) => p.category !== 'about' && p.category !== 'aerial');
   const cols = [[], [], []]; pool.forEach((p, n) => cols[n % 3].push(p));
