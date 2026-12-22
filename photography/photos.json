@@ -9,7 +9,7 @@
    "order": 1,
    "w": 2560,
    "h": 1707,
-   "selected": 2
+   "selected": 1
   },
   {
    "id": "dst-camels",
@@ -19,7 +19,7 @@
    "order": 2,
    "w": 2560,
    "h": 1707,
-   "selected": 5
+   "selected": 3
   },
   {
    "id": "dst-frost-forest",
@@ -28,7 +28,8 @@
    "location": "Swiss Alps, Switzerland",
    "order": 3,
    "w": 2560,
-   "h": 1707
+   "h": 1707,
+   "selected": 8
   },
   {
    "id": "dst-colosseum",
@@ -38,7 +39,7 @@
    "order": 4,
    "w": 2560,
    "h": 1707,
-   "selected": 8
+   "selected": 6
   },
   {
    "id": "dst-rider-pyramid",
@@ -47,7 +48,8 @@
    "location": "Giza, Egypt",
    "order": 5,
    "w": 2560,
-   "h": 1707
+   "h": 1707,
+   "selected": 11
   },
   {
    "id": "dst-chalet",
@@ -56,7 +58,8 @@
    "location": "Swiss Alps, Switzerland",
    "order": 6,
    "w": 2560,
-   "h": 1707
+   "h": 1707,
+   "selected": 13
   },
   {
    "id": "dst-bracciano",
@@ -65,7 +68,8 @@
    "location": "Lazio, Italy",
    "order": 7,
    "w": 2560,
-   "h": 1707
+   "h": 1707,
+   "selected": 5
   },
   {
    "id": "dst-mirror",
@@ -161,7 +165,6 @@
    "order": 26,
    "w": 2560,
    "h": 1917,
-   "selected": 3,
    "projects": [
     "vivo-500px"
    ]
@@ -307,10 +310,10 @@
    "order": 39,
    "w": 1925,
    "h": 2560,
-   "selected": 7,
    "projects": [
     "vivo-500px"
-   ]
+   ],
+   "selected": 7
   },
   {
    "id": "urb-gothic-football",
@@ -341,10 +344,10 @@
    "order": 42,
    "w": 1920,
    "h": 2560,
-   "selected": 9,
    "projects": [
     "vivo-500px"
-   ]
+   ],
+   "selected": 12
   },
   {
    "id": "urb-bunkers-crowd",
@@ -373,7 +376,8 @@
    "location": "Barcelona, Spain",
    "order": 45,
    "w": 2560,
-   "h": 1683
+   "h": 1683,
+   "selected": 2
   },
   {
    "id": "urb-novotel",
@@ -392,7 +396,8 @@
    "order": 47,
    "w": 2560,
    "h": 1707,
-   "hidden": true
+   "hidden": true,
+   "selected": 9
   },
   {
    "id": "urb-blue-facade",
@@ -402,7 +407,8 @@
    "order": 48,
    "w": 2560,
    "h": 1707,
-   "hidden": true
+   "hidden": true,
+   "selected": 4
   },
   {
    "id": "urb-tower-sky",
@@ -412,7 +418,8 @@
    "order": 49,
    "w": 2560,
    "h": 1707,
-   "hidden": true
+   "hidden": true,
+   "selected": 10
   },
   {
    "id": "about-headshot",
