@@ -123,7 +123,7 @@ const poster = (v) => exists(v.poster) ? `<img src="${BASE}/${v.poster}" alt="${
 
 // Landing
 {
-  const spreadIds = ['urb-barceloneta-dusk', 'urb-gothic-football'];
+  const spreadIds = ['urb-barceloneta-dusk', 'dst-rider-pyramid'];
   let sel = ready.filter((p) => p.selected && !p.hidden && p.category !== 'aerial' && !spreadIds.includes(p.id)).sort((a, b) => a.selected - b.selected);
   // Until every pick is built: keep at least 2 per category and 9 in total, from what is ready.
   for (const c of ['destinations', 'urban']) {
@@ -136,7 +136,7 @@ const poster = (v) => exists(v.poster) ? `<img src="${BASE}/${v.poster}" alt="${
   const catCover = { destinations: firstOf('destinations'), urban: firstOf('urban') };
   const counts = { destinations: inCat('destinations').length, urban: inCat('urban').length };
   // Two different scenes for the vivo spread: a wide landmark and a vertical street shot.
-  const vivoShots = [byId('urb-barceloneta-dusk') || vivo[0], byId('urb-gothic-football') || vivo.find((p) => p.h > p.w && p.id !== 'urb-w-hotel')].filter(Boolean);
+  const vivoShots = [byId('urb-barceloneta-dusk') || vivo[0], byId('dst-rider-pyramid') || byId('urb-gothic-football')].filter(Boolean);
   // Mosaic: every visible photo, dealt into three columns; each column is doubled so it loops.
   const pool = ready.filter((p) => p.category !== 'about' && p.category !== 'aerial');
   const cols = [[], [], []]; pool.forEach((p, n) => cols[n % 3].push(p));
@@ -165,7 +165,7 @@ const poster = (v) => exists(v.poster) ? `<img src="${BASE}/${v.poster}" alt="${
       <div class="ph">${vivoShots[0] ? picture(vivoShots[0], { sizes: '(max-width: 900px) 100vw, 60vw' }) : ''}</div>
       <div class="foot"><span class="big idx">/20 days</span><span class="pill label">Read the case study →</span></div>
     </div>
-    <div class="b">${vivoShots[1] ? picture(vivoShots[1], { sizes: '(max-width: 900px) 100vw, 40vw' }) : ''}<span class="over big">Barcelona / street</span></div>
+    <div class="b">${vivoShots[1] ? picture(vivoShots[1], { sizes: '(max-width: 900px) 100vw, 40vw' }) : ''}<span class="over big">${vivoShots[1] ? esc(vivoShots[1].location.replace(', ', ' / ')) : ''}</span></div>
   </a>
 </section>
 
